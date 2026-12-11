@@ -1,7 +1,8 @@
 ---
 name: quality-score-optimization
 description: >-
-  The Quality Score Optimization skill provides a systematic framework for diagnosing, tracking, and improving Quality Score across every keyword in a Google Ads account.
+  Use when the user asks about Google Ads Quality Score, expected click-through rate, ad relevance
+  or landing page experience, or has high CPCs and low ad rank caused by quality rather than bids.
 ---
 
 # Quality Score Optimization
@@ -10,7 +11,7 @@ Part of [Agent Skills™](https://github.com/itallstartedwithaidea/agent-skills)
 
 ## Description
 
-The Quality Score Optimization skill provides a systematic framework for diagnosing, tracking, and improving Quality Score across every keyword in a Google Ads account. Quality Score is Google's 1-10 rating of the overall relevance and quality of your keywords, ads, and landing pages. It directly impacts ad rank, cost-per-click, and whether your ads show at all. A one-point Quality Score improvement can reduce CPCs by 10-15%.
+The Quality Score Optimization skill provides a systematic framework for diagnosing, tracking, and improving Quality Score across every keyword in a Google Ads account. Quality Score is Google's 1-10 rating of the overall relevance and quality of your keywords, ads, and landing pages. It directly impacts ad rank, cost-per-click, and whether your ads show at all. Better quality can lower the CPC you pay for the same position.
 
 The skill decomposes Quality Score into its three sub-components — Expected Click-Through Rate (eCTR), Ad Relevance, and Landing Page Experience — and provides targeted improvement strategies for each. It goes beyond the current snapshot by tracking historical Quality Score trends at the keyword level, identifying score degradation patterns, and correlating changes with account modifications. This longitudinal analysis reveals the root causes behind score fluctuations.
 
@@ -102,10 +103,13 @@ async function analyzeQualityScores(customerId) {
   };
 }
 
+// Assumption for ranking only. Google doesn't publish how much CPC falls per point.
+const ASSUMED_CPC_CUT_PER_POINT = 0.1;
+
 function calculateWeightedImpact(keyword) {
   const spendWeight = keyword.costMicros / 1_000_000;
   const qsDeficit = 10 - keyword.qualityScore;
-  const cpcSavingsPerPoint = keyword.avgCpc * 0.12;
+  const cpcSavingsPerPoint = keyword.avgCpc * ASSUMED_CPC_CUT_PER_POINT;
   return spendWeight * qsDeficit * cpcSavingsPerPoint;
 }
 
@@ -174,7 +178,7 @@ function estimateCPCSavings(keywords) {
     if (kw.qualityScore < 7) {
       const targetQS = Math.min(kw.qualityScore + 2, 10);
       const qsImprovement = targetQS - kw.qualityScore;
-      const cpcReduction = qsImprovement * 0.12;
+      const cpcReduction = qsImprovement * ASSUMED_CPC_CUT_PER_POINT;
       const monthlySavings = kw.monthlySpend * cpcReduction;
       totalMonthlySavings += monthlySavings;
     }
@@ -197,12 +201,12 @@ The Buddy™ dashboard displays a real-time Quality Score health indicator for t
 1. Focus QS improvement efforts on keywords accounting for the top 80% of spend
 2. Target "below average" sub-components first — they offer the highest improvement leverage
 3. Restructure ad groups with more than 30 keywords into tighter thematic clusters
-4. Ensure every ad group has at least 3 RSAs with headlines matching core keywords
+4. Give every ad group at least one strong RSA with headlines matching its core keywords (the limit is three enabled RSAs)
 5. Track QS weekly, not daily, to filter out short-term Google fluctuations
 6. Use historical QS data to correlate score changes with specific account modifications
 7. Don't chase QS on low-volume keywords — the signal is unreliable under 100 monthly impressions
 8. Improve landing page experience systemically (site speed, mobile UX) for account-wide impact
-9. Calculate the estimated CPC savings to justify landing page investment to stakeholders
+9. Label any CPC saving as an estimate, and say which reduction per point it assumes
 10. Accept that QS 7-8 is the realistic target for most keywords — pursuing QS 10 has diminishing returns
 
 ## Platform Compatibility

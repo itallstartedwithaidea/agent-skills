@@ -1,7 +1,9 @@
 ---
 name: shopping-ads
 description: >-
-  The Shopping Ads skill delivers end-to-end management of Google Shopping campaigns and Merchant Center product feeds.
+  Use when the user works on Google Shopping or Merchant Center: product feed titles and
+  attributes, disapproved products, custom labels, campaign priority and structure, Shopping ROAS,
+  local inventory ads, or free listings.
 ---
 
 # Shopping Ads

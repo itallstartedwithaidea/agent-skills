@@ -1,7 +1,10 @@
 ---
 name: ad-copy-generation
 description: >-
-  The Ad Copy Generation skill produces high-performance responsive search ad (RSA) copy using AI-driven generation pipelines calibrated against millions of ad performance data points.
+  Use when the user wants Google Ads copy written, rewritten or reviewed: responsive search ad
+  headlines and descriptions, Performance Max text, message angles, pinning or Ad Strength. Checks
+  character limits and duplicate messages. For sitelinks, callouts and other extensions use ad-
+  assets.
 ---
 
 # Ad Copy Generation
@@ -10,7 +13,7 @@ Part of [Agent Skills™](https://github.com/itallstartedwithaidea/agent-skills)
 
 ## Description
 
-The Ad Copy Generation skill produces high-performance responsive search ad (RSA) copy using AI-driven generation pipelines calibrated against millions of ad performance data points. It generates headlines (up to 15, max 30 characters each) and descriptions (up to 4, max 90 characters each), optimizing for ad strength, click-through rate, and conversion relevance while adhering to Google Ads editorial policies.
+The Ad Copy Generation skill produces high-performance responsive search ad (RSA) copy using AI-driven generation pipelines. It generates headlines (up to 15, max 30 characters each) and descriptions (up to 4, max 90 characters each), optimizing for ad strength, click-through rate, and conversion relevance while adhering to Google Ads editorial policies.
 
 The generation engine applies proven copywriting frameworks including AIDA (Attention, Interest, Desire, Action), PAS (Problem, Agitate, Solve), and benefit-driven messaging. It incorporates dynamic keyword insertion (DKI) syntax where appropriate, manages pin strategies for controlled ad assembly, and generates systematic A/B testing variants. Each ad variant is scored against Google's ad strength criteria before submission.
 

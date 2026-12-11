@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="assets/images/hero-banner.png" alt="Agent Skills — 73 production-ready skills for AI-powered Google Ads management" width="800">
+  <img src="assets/images/hero-banner.png" alt="Agent Skills — 87 production-ready skills for AI-powered Google Ads management" width="800">
 </p>
 
 <p align="center">
-  <strong>73 skills for AI-powered Google Ads management, built from 15+ years of hands-on experience.</strong><br>
+  <strong>87 skills for AI-powered Google Ads management, built from 15+ years of hands-on experience.</strong><br>
   Compatible with Claude Code, Cursor, Codex, and Gemini CLI. Follows the <a href="https://github.com/agentskills/agentskills">Agent Skills specification</a>.
 </p>
 
@@ -122,7 +122,7 @@ Add the `skills/` directory to your workspace. Cursor loads `SKILL.md` files aut
 npx skills add itallstartedwithaidea/agent-skills
 ```
 
-Installs all 73 skills to `.agents/skills/` in your project. Compatible with 12+ AI coding agents.
+Installs all 87 skills to `.agents/skills/` in your project. Compatible with 12+ AI coding agents.
 
 ### Manual Install
 
@@ -149,11 +149,11 @@ Each `SKILL.md` is self-contained. Point your agent at it, and it has everything
 
 ## Skills Catalog
 
-73 skills across 10 categories:
+87 skills across 10 categories:
 
 | Category | Skills | What It Covers |
 |----------|--------|----------------|
-| [Google Ads](skills/google-ads/) | 12 | Audits, keywords, ad copy, bidding, PMax, Shopping, audiences, conversions, budgets, Quality Score, remarketing, competitor analysis |
+| [Google Ads](skills/google-ads/) | 26 | Audits, keywords, ad copy, bidding, PMax, Shopping, audiences, conversions, budgets, Quality Score, remarketing, competitor analysis, search terms and negatives, bid strategy, diagnosing drops, GAQL reporting, safe changes, PPC math, Demand Gen, placements, experiments, offline conversions, account structure, assets, Google Ads Scripts, MCP setup |
 | [AI Agent Engineering](skills/ai-agent-engineering/) | 10 | Knowledge base injection, entity memory, multi-model routing, proactive intelligence, MCP servers, parallel orchestration |
 | [Claude Mythos](skills/claude-mythos/) | 10 | Prompt architecture, context engineering, tool mastery, self-healing agents, verification loops, cognitive scaffolding |
 | [Software Development](skills/software-dev/) | 8 | Code review, TDD, systematic debugging, git worktrees, brainstorming, subagent-driven development |
@@ -200,12 +200,12 @@ graph TB
     Router --> Gemini["Gemini"]
 
     Buddy --> Tools["Tool Calling"]
-    Tools --> GAds["Google Ads API v23"]
+    Tools --> GAds["Google Ads API v26"]
     Tools --> WebSearch["Web Search"]
     Tools --> PageScanner["Page Scanner"]
 
     Buddy --> Skills["Agent Skills (this repo)"]
-    Skills --> GoogleAds["Google Ads (12)"]
+    Skills --> GoogleAds["Google Ads (26)"]
     Skills --> AgentEng["AI Agent Engineering (10)"]
     Skills --> ClaudeMythos["Claude Mythos (10)"]
     Skills --> SoftwareDev["Software Dev (8)"]

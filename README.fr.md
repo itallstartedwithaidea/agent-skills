@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="assets/images/hero-banner.png" alt="Agent Skills — 73 compétences prêtes pour la production pour la gestion Google Ads par IA" width="800">
+  <img src="assets/images/hero-banner.png" alt="Agent Skills — 87 compétences prêtes pour la production pour la gestion Google Ads par IA" width="800">
 </p>
 
 <p align="center">
-  <strong>73 compétences prêtes pour la production pour la gestion Google Ads par IA.</strong><br>
+  <strong>87 compétences prêtes pour la production pour la gestion Google Ads par IA.</strong><br>
   Conçu pour <a href="https://googleadsagent.ai/tools/auditor/app">Buddy Agent</a> sur <a href="https://googleadsagent.ai">googleadsagent.ai</a>. Compatible avec Claude Code, Cursor, Codex et Gemini.
 </p>
 
@@ -101,11 +101,11 @@ Après le clonage, dirigez votre agent IA vers le répertoire `skills/`. Chaque 
 
 ## Catalogue des compétences
 
-73 compétences réparties en 10 catégories :
+87 compétences réparties en 10 catégories :
 
 | Catégorie | Compétences | Ce qu'elle couvre |
 |-----------|-------------|-------------------|
-| [Google Ads](skills/google-ads/) | 12 | Audits, mots-clés, textes publicitaires, enchères, PMax, Shopping, audiences, conversions, budgets, Quality Score, remarketing, analyse concurrentielle |
+| [Google Ads](skills/google-ads/) | 26 | Audits, mots-clés, textes publicitaires, enchères, PMax, Shopping, audiences, conversions, budgets, Quality Score, remarketing, analyse concurrentielle |
 | [AI Agent Engineering](skills/ai-agent-engineering/) | 10 | Injection de base de connaissances, mémoire d'entités, routage multi-modèles, intelligence proactive, serveurs MCP, orchestration parallèle |
 | [Claude Mythos](skills/claude-mythos/) | 10 | Architecture de prompts, ingénierie de contexte, maîtrise des outils, agents auto-réparateurs, boucles de vérification, échafaudage cognitif |
 | [Software Development](skills/software-dev/) | 8 | Revue de code, TDD, débogage systématique, git worktrees, brainstorming, développement piloté par sous-agents |
@@ -156,7 +156,7 @@ graph TB
     Tools --> PageScanner["Page Scanner"]
 
     Buddy --> Skills["Agent Skills (this repo)"]
-    Skills --> GoogleAds["Google Ads (12)"]
+    Skills --> GoogleAds["Google Ads (26)"]
     Skills --> AgentEng["AI Agent Engineering (10)"]
     Skills --> ClaudeMythos["Claude Mythos (10)"]
     Skills --> SoftwareDev["Software Dev (8)"]

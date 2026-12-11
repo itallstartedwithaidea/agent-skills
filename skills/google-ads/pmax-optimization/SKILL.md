@@ -1,7 +1,9 @@
 ---
 name: pmax-optimization
 description: >-
-  The Performance Max Optimization skill provides expert-level management of Google's most automated campaign type.
+  Use when the user wants to build, review or fix a Performance Max campaign: asset groups,
+  audience signals, search themes, brand exclusions, negative keywords, final URL expansion,
+  channel results, or Performance Max taking brand searches from Search campaigns.
 ---
 
 # Performance Max Optimization
@@ -14,7 +16,7 @@ The Performance Max Optimization skill provides expert-level management of Googl
 
 This skill addresses the core challenge of PMax: optimizing a black-box system. It establishes structural best practices (asset group architecture mapped to product lines or audience segments), configures audience signals that accelerate machine learning without constraining reach, manages URL expansion settings to balance automation with brand safety, and leverages the search themes feature to influence where PMax appears on Search.
 
-Critical to PMax success is asset performance management. The skill monitors asset performance ratings (Best, Good, Low, combinations available), identifies underperforming creative elements, and generates replacement assets. It also manages the often-overlooked negative controls: brand exclusions to prevent cannibalization of branded search campaigns, negative keywords (available via API or Google rep), and placement exclusions to maintain brand safety on Display and YouTube inventory.
+Critical to PMax success is asset performance management. The skill compares the results of each asset, identifies underperforming creative elements, and generates replacement assets. It also manages the often-overlooked negative controls: brand exclusions to prevent cannibalization of branded search campaigns, campaign negative keywords and lists, and placement exclusions to maintain brand safety on Display and YouTube inventory.
 
 ## Use When
 
@@ -41,10 +43,10 @@ flowchart TD
     B --> B3[URL Expansion Settings]
     B --> B4[Bidding Configuration]
 
-    C --> C1[Headlines: Best/Good/Low]
-    C --> C2[Descriptions: Best/Good/Low]
-    C --> C3[Images: Best/Good/Low]
-    C --> C4[Videos: Best/Good/Low]
+    C --> C1[Headlines]
+    C --> C2[Descriptions]
+    C --> C3[Images]
+    C --> C4[Videos]
     C --> C5[Ad Strength Rating]
 
     D --> D1[Custom Segments]
@@ -71,178 +73,116 @@ flowchart TD
     E --> I[Negative Controls]
 
     I --> I1[Brand Exclusions]
-    I --> I2[Negative Keywords via API]
+    I --> I2[Negative Keywords]
     I --> I3[Placement Exclusions]
     I --> I4[Search Theme Adjustments]
 ```
 
 ## Implementation
 
-PMax campaign assessment and optimization engine:
+### 1. Campaign settings
 
-```javascript
-async function optimizePMax(customerId, campaignId) {
-  const campaign = await getPMaxCampaignData(customerId, campaignId);
-  const assetGroups = await getAssetGroups(customerId, campaignId);
-  const audienceSignals = await getAudienceSignals(customerId, campaignId);
-  const searchTermInsights = await getSearchTermInsights(customerId, campaignId);
-
-  return {
-    structuralAssessment: assessStructure(campaign, assetGroups),
-    assetPerformance: analyzeAssets(assetGroups),
-    signalQuality: evaluateSignals(audienceSignals),
-    searchAnalysis: analyzeSearchTerms(searchTermInsights),
-    recommendations: generateRecommendations(campaign, assetGroups, audienceSignals),
-    negativeControls: reviewNegativeControls(campaign)
-  };
-}
-
-function assessStructure(campaign, assetGroups) {
-  const issues = [];
-
-  if (assetGroups.length === 1 && campaign.productCount > 20) {
-    issues.push({
-      severity: 'high',
-      finding: 'Single asset group serving all products',
-      recommendation: 'Split into themed asset groups by product category for tailored messaging'
-    });
-  }
-
-  for (const group of assetGroups) {
-    if (group.headlines.length < 5) {
-      issues.push({
-        severity: 'medium',
-        assetGroup: group.name,
-        finding: `Only ${group.headlines.length} headlines (minimum 5, recommended 15)`,
-        recommendation: 'Add headlines to maximize ad combination options'
-      });
-    }
-    if (!group.videos || group.videos.length === 0) {
-      issues.push({
-        severity: 'high',
-        assetGroup: group.name,
-        finding: 'No videos provided — Google will auto-generate low-quality videos',
-        recommendation: 'Upload at least one custom video to prevent auto-generation'
-      });
-    }
-    if (group.adStrength !== 'EXCELLENT') {
-      issues.push({
-        severity: 'medium',
-        assetGroup: group.name,
-        finding: `Ad strength: ${group.adStrength} (target: Excellent)`,
-        recommendation: 'Add more unique, diverse assets to improve ad strength'
-      });
-    }
-  }
-
-  return {
-    urlExpansion: campaign.urlExpansionEnabled,
-    finalUrlStrategy: campaign.finalUrlStrategy,
-    biddingStrategy: campaign.biddingStrategy,
-    issues
-  };
-}
-
-function analyzeAssets(assetGroups) {
-  const analysis = [];
-
-  for (const group of assetGroups) {
-    const allAssets = [
-      ...group.headlines.map(a => ({ ...a, type: 'headline' })),
-      ...group.descriptions.map(a => ({ ...a, type: 'description' })),
-      ...group.images.map(a => ({ ...a, type: 'image' })),
-      ...(group.videos || []).map(a => ({ ...a, type: 'video' }))
-    ];
-
-    const lowPerformers = allAssets.filter(a => a.performanceLabel === 'LOW');
-    const bestPerformers = allAssets.filter(a => a.performanceLabel === 'BEST');
-
-    analysis.push({
-      assetGroup: group.name,
-      totalAssets: allAssets.length,
-      performanceDistribution: {
-        best: bestPerformers.length,
-        good: allAssets.filter(a => a.performanceLabel === 'GOOD').length,
-        low: lowPerformers.length,
-        learning: allAssets.filter(a => a.performanceLabel === 'LEARNING').length
-      },
-      replacementCandidates: lowPerformers.map(a => ({
-        type: a.type,
-        content: a.text || a.url,
-        performanceLabel: a.performanceLabel,
-        action: 'replace_with_new_variant'
-      })),
-      topPerformers: bestPerformers.map(a => ({
-        type: a.type,
-        content: a.text || a.url,
-        insight: 'Use this as a template for new variants'
-      }))
-    });
-  }
-
-  return analysis;
-}
+```sql
+SELECT
+  campaign.id, campaign.name, campaign.primary_status, campaign.primary_status_reasons,
+  campaign.bidding_strategy_type, campaign.bidding_strategy_system_status,
+  campaign.brand_guidelines_enabled, campaign.asset_automation_settings,
+  campaign_budget.amount_micros,
+  metrics.cost_micros, metrics.conversions, metrics.conversions_value
+FROM campaign
+WHERE campaign.advertising_channel_type = 'PERFORMANCE_MAX'
+  AND campaign.status = 'ENABLED'
+  AND segments.date DURING LAST_30_DAYS
 ```
 
-Search themes and negative keyword management:
+Final URL expansion is inside `asset_automation_settings` as `FINAL_URL_EXPANSION_TEXT_ASSET_AUTOMATION`. The old `campaign.url_expansion_opt_out` field is gone.
 
-```javascript
-function configureSearchThemes(campaign, searchTermInsights) {
-  const topConvertingTerms = searchTermInsights
-    .filter(t => t.conversions > 0)
-    .sort((a, b) => b.conversionValue - a.conversionValue);
+### 2. Results by channel
 
-  const missingCoverage = searchTermInsights
-    .filter(t => t.impressionShare < 0.3 && t.conversions > 0);
-
-  return {
-    recommendedThemes: topConvertingTerms.slice(0, 25).map(t => ({
-      theme: t.searchTerm,
-      rationale: `${t.conversions} conversions, ${formatCurrency(t.conversionValue)} value`,
-      searchVolume: t.estimatedVolume
-    })),
-    expansionOpportunities: missingCoverage.map(t => ({
-      theme: t.searchTerm,
-      currentImpressionShare: t.impressionShare,
-      potentialGain: `Up to ${((1 - t.impressionShare) * t.conversions).toFixed(0)} additional conversions`
-    })),
-    maxThemes: 25
-  };
-}
-
-async function manageNegativeKeywords(customerId, campaignId) {
-  const searchTerms = await getSearchTermInsights(customerId, campaignId);
-
-  const negatives = searchTerms.filter(term =>
-    term.clicks > 5 && term.conversions === 0 && term.cost > 50
-  );
-
-  return {
-    recommendedNegatives: negatives.map(n => ({
-      term: n.searchTerm,
-      clicks: n.clicks,
-      cost: n.cost,
-      matchType: 'EXACT'
-    })),
-    implementation: {
-      method: 'google_ads_api',
-      note: 'PMax negative keywords require API access or Google rep assistance',
-      apiEndpoint: 'CampaignCriterionService',
-      criterionType: 'KEYWORD',
-      negativeType: 'campaign_level'
-    },
-    brandExclusions: {
-      enabled: true,
-      excludedBrands: [],
-      recommendation: 'Exclude own brand if running separate branded Search campaigns'
-    }
-  };
-}
+```sql
+SELECT
+  campaign.name, segments.ad_network_type,
+  metrics.cost_micros, metrics.clicks, metrics.conversions, metrics.conversions_value
+FROM campaign
+WHERE campaign.advertising_channel_type = 'PERFORMANCE_MAX'
+  AND segments.date DURING LAST_30_DAYS
 ```
+
+### 3. Asset groups and assets
+
+```sql
+SELECT
+  campaign.name, asset_group.name, asset_group.ad_strength,
+  asset_group.primary_status, asset_group.final_urls,
+  metrics.cost_micros, metrics.conversions, metrics.conversions_value
+FROM asset_group
+WHERE asset_group.status = 'ENABLED'
+  AND segments.date DURING LAST_30_DAYS
+```
+
+```sql
+SELECT
+  asset_group.name, asset_group_asset.field_type, asset_group_asset.primary_status,
+  asset.name, asset.text_asset.text,
+  metrics.impressions, metrics.clicks, metrics.cost_micros, metrics.conversions
+FROM asset_group_asset
+WHERE asset_group_asset.status = 'ENABLED'
+  AND segments.date DURING LAST_30_DAYS
+```
+
+The Best, Good and Low ratings (`asset_group_asset.performance_label`) have been removed from the API. Judge assets on their own numbers. Several assets show together, so their conversions overlap and don't add up to the campaign total.
+
+Find gaps in an asset group:
+
+```python
+MINIMUM = {"HEADLINE": 3, "LONG_HEADLINE": 1, "DESCRIPTION": 2,
+           "MARKETING_IMAGE": 1, "SQUARE_MARKETING_IMAGE": 1}
+AIM_FOR = {"HEADLINE": 11, "LONG_HEADLINE": 2, "DESCRIPTION": 4, "MARKETING_IMAGE": 4,
+           "SQUARE_MARKETING_IMAGE": 4, "PORTRAIT_MARKETING_IMAGE": 2, "YOUTUBE_VIDEO": 1}
+
+def gaps(counts):
+    """counts: {field_type: number of enabled assets}"""
+    return {k: {"have": counts.get(k, 0), "aim_for": n,
+                "below_minimum": counts.get(k, 0) < MINIMUM.get(k, 0)}
+            for k, n in AIM_FOR.items() if counts.get(k, 0) < n}
+
+print(gaps({"HEADLINE": 5, "LONG_HEADLINE": 2, "DESCRIPTION": 4, "MARKETING_IMAGE": 4,
+            "SQUARE_MARKETING_IMAGE": 4, "PORTRAIT_MARKETING_IMAGE": 2}))
+```
+
+If there's no video, Google may make one from the other assets. Supply one, or turn that setting off.
+
+### 4. Search terms and brand overlap
+
+```sql
+SELECT
+  campaign_search_term_view.search_term, campaign.name,
+  metrics.cost_micros, metrics.clicks, metrics.conversions
+FROM campaign_search_term_view
+WHERE campaign.advertising_channel_type = 'PERFORMANCE_MAX'
+  AND segments.date DURING LAST_30_DAYS
+ORDER BY metrics.clicks DESC
+LIMIT 1000
+```
+
+Add up the terms that contain the brand name. If much of the result is brand, judge the campaign again without it.
+
+### 5. Controls
+
+| Control | Use for |
+|---|---|
+| Campaign negative keywords and negative keyword lists | Irrelevant searches. No Google rep needed |
+| Brand exclusions | Keeping brand searches in the brand Search campaign. Also covers misspellings |
+| Search themes, up to 50 in each asset group | Searches you want that your pages don't make obvious |
+| URL exclusions, or final URL expansion off | Keeping ads off blog, jobs and support pages |
+| Account placement exclusions | Sites, apps and channels. See [Placement Review](../placement-review/) |
+| Customer acquisition goal | Bidding more for new customers |
+
+Show changes to the user first, through [Safe Google Ads Changes](../google-ads-write/).
 
 ## Integration with Buddy™ Agent
 
-Performance Max Optimization is a high-priority skill within Buddy™ Agent because PMax campaigns increasingly dominate Google Ads account spend. Buddy™ monitors PMax asset performance ratings daily, automatically flagging "Low" rated assets and generating replacement suggestions using the Ad Copy Generation skill.
+Performance Max Optimization is a high-priority skill within Buddy™ Agent because PMax campaigns increasingly dominate Google Ads account spend. Buddy™ checks PMax asset results and flags weak assets, generating replacement suggestions using the Ad Copy Generation skill.
 
 Buddy™ addresses the PMax transparency challenge by correlating search term insights with conversion data, building a clearer picture of where PMax is finding conversions. It detects Search campaign cannibalization by monitoring branded query attribution and recommends brand exclusions when PMax is consuming branded traffic at higher CPCs than dedicated Search campaigns.
 
@@ -255,11 +195,11 @@ The platform manages audience signal lifecycle, refreshing Customer Match lists 
 3. Upload custom videos to prevent Google from auto-generating low-quality video assets
 4. Add search themes to guide PMax's Search inventory placement toward high-intent queries
 5. Enable brand exclusions if running separate branded Search campaigns to prevent cannibalization
-6. Review asset performance weekly and replace "Low" rated assets within 2 weeks
+6. Review assets monthly and replace ones with plenty of impressions and weak results
 7. Start with strong audience signals (Customer Match, remarketing lists) to accelerate learning
 8. Disable URL expansion if you need strict control over which landing pages receive traffic
 9. Allow 4-6 weeks for PMax to exit the learning phase before making structural changes
-10. Monitor search term insights weekly and add negative keywords for irrelevant queries via API
+10. Monitor search term insights weekly and add campaign negative keywords for irrelevant queries
 
 ## Platform Compatibility
 
@@ -273,6 +213,7 @@ The platform manages audience signal lifecycle, refreshing Customer Match lists 
 ## Related Skills
 
 - [Audience Targeting](../audience-targeting/) - Audience signals are critical inputs that accelerate PMax machine learning
+- [Search Terms and Negative Keywords](../search-terms-negatives/) - Review what PMax matched to
 - [Shopping Ads](../shopping-ads/) - Product feed quality directly impacts PMax Shopping placements
 - [Ad Copy Generation](../ad-copy-generation/) - Asset generation and replacement for PMax headlines, descriptions, and creative
 - [Continuous Learning](../../ai-agent-engineering/continuous-learning/) - Auto-discovers optimization patterns from PMax campaign performance data

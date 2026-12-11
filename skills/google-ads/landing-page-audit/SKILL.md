@@ -1,7 +1,9 @@
 ---
 name: landing-page-audit
 description: >-
-  The Landing Page Audit skill performs comprehensive evaluations of post-click experiences, combining technical performance analysis with conversion rate optimization (CRO) assessment.
+  Use when the user wants a landing page reviewed for Google Ads traffic: low conversion rate,
+  slow mobile speed, Core Web Vitals, poor landing page experience in Quality Score, mismatch
+  between ad and page, forms, or calls to action.
 ---
 
 # Landing Page Audit
@@ -12,7 +14,7 @@ Part of [Agent Skills™](https://github.com/itallstartedwithaidea/agent-skills)
 
 The Landing Page Audit skill performs comprehensive evaluations of post-click experiences, combining technical performance analysis with conversion rate optimization (CRO) assessment. Landing page quality directly impacts Google Ads Quality Score, conversion rates, and ultimately the profitability of every advertising dollar. This skill audits the three pillars of landing page effectiveness: speed, relevance, and persuasion.
 
-Technical performance analysis centers on Core Web Vitals — Largest Contentful Paint (LCP), First Input Delay (FID) / Interaction to Next Paint (INP), and Cumulative Layout Shift (CLS). Google uses these metrics as direct signals for landing page experience scoring. The skill measures real-world performance across devices, identifies render-blocking resources, analyzes critical rendering paths, and produces actionable speed optimization recommendations with estimated Quality Score impact.
+Technical performance analysis centers on Core Web Vitals — Largest Contentful Paint (LCP), Interaction to Next Paint (INP), and Cumulative Layout Shift (CLS). Google uses these metrics as direct signals for landing page experience scoring. The skill measures real-world performance across devices, identifies render-blocking resources, analyzes critical rendering paths, and produces actionable speed optimization recommendations with estimated Quality Score impact.
 
 The relevance and CRO layer evaluates message match between ad copy and landing page content, assesses call-to-action clarity and prominence, analyzes form design and friction points, checks mobile responsiveness, evaluates trust signals (reviews, certifications, security indicators), and benchmarks conversion elements against industry-specific best practices. The output is a scored assessment with prioritized improvement recommendations ranked by expected conversion rate impact.
 
@@ -230,7 +232,7 @@ For agencies managing multiple clients, Buddy™ aggregates landing page insight
 1. Target LCP under 2.5 seconds on mobile as the single most impactful speed metric
 2. Ensure primary CTA is visible above the fold on both mobile and desktop
 3. Match the exact language from your top-performing ad headlines on the landing page
-4. Limit form fields to the minimum necessary — each additional field reduces conversion rate by 4-7%
+4. Limit form fields to the minimum necessary
 5. Include at least three trust signals: customer reviews, security badges, industry certifications
 6. Test pages on real mobile devices, not just responsive desktop previews
 7. Compress images to WebP format and implement lazy loading for below-fold content

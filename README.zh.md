@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="assets/images/hero-banner.png" alt="Agent Skills — 73 个生产就绪的 AI 驱动 Google Ads 管理技能" width="800">
+  <img src="assets/images/hero-banner.png" alt="Agent Skills — 87 个生产就绪的 AI 驱动 Google Ads 管理技能" width="800">
 </p>
 
 <p align="center">
-  <strong>73 个生产就绪的 AI 驱动 Google Ads 管理技能。</strong><br>
+  <strong>87 个生产就绪的 AI 驱动 Google Ads 管理技能。</strong><br>
   专为 <a href="https://googleadsagent.ai/tools/auditor/app">Buddy Agent</a> 打造，来自 <a href="https://googleadsagent.ai">googleadsagent.ai</a>。兼容 Claude Code、Cursor、Codex 和 Gemini。
 </p>
 
@@ -101,11 +101,11 @@ npm run count
 
 ## 技能目录
 
-73 个技能，涵盖 10 个类别：
+87 个技能，涵盖 10 个类别：
 
 | 类别 | 技能数 | 涵盖内容 |
 |------|--------|----------|
-| [Google Ads](skills/google-ads/) | 12 | 审计、关键词、广告文案、出价、PMax、Shopping、受众、转化、预算、Quality Score、再营销、竞争对手分析 |
+| [Google Ads](skills/google-ads/) | 26 | 审计、关键词、广告文案、出价、PMax、Shopping、受众、转化、预算、Quality Score、再营销、竞争对手分析 |
 | [AI Agent Engineering](skills/ai-agent-engineering/) | 10 | 知识库注入、实体记忆、多模型路由、主动智能、MCP 服务器、并行编排 |
 | [Claude Mythos](skills/claude-mythos/) | 10 | 提示词架构、上下文工程、工具精通、自修复代理、验证循环、认知脚手架 |
 | [Software Development](skills/software-dev/) | 8 | 代码审查、TDD、系统化调试、git worktrees、头脑风暴、子代理驱动开发 |
@@ -156,7 +156,7 @@ graph TB
     Tools --> PageScanner["Page Scanner"]
 
     Buddy --> Skills["Agent Skills (this repo)"]
-    Skills --> GoogleAds["Google Ads (12)"]
+    Skills --> GoogleAds["Google Ads (26)"]
     Skills --> AgentEng["AI Agent Engineering (10)"]
     Skills --> ClaudeMythos["Claude Mythos (10)"]
     Skills --> SoftwareDev["Software Dev (8)"]

@@ -1,7 +1,9 @@
 ---
 name: remarketing-strategy
 description: >-
-  The Remarketing Strategy skill designs and implements cross-channel remarketing architectures that re-engage users at every stage of the conversion funnel.
+  Use when the user wants to bring back past visitors, cart abandoners or customers with Google
+  Ads: list design and durations, dynamic remarketing, YouTube and Search remarketing, exclusions,
+  frequency, or list size problems. For finding new audiences use audience-targeting.
 ---
 
 # Remarketing Strategy
@@ -272,7 +274,7 @@ The skill integrates tightly with the Audience Targeting skill for list building
 4. Build sequential messaging chains that progressively move users toward conversion
 5. Exclude recent converters from acquisition remarketing to prevent wasted impressions
 6. Use dynamic remarketing for e-commerce to show users the specific products they viewed
-7. Apply RLSA bid adjustments of +30-50% on high-intent remarketing lists
+7. With manual bidding, raise bids on high-intent lists. Smart Bidding ignores audience bid adjustments, so add the lists in observation mode instead
 8. Create separate remarketing campaigns for each funnel stage with dedicated budgets
 9. Refresh remarketing creative every 4-6 weeks to combat ad fatigue
 10. Use cross-device remarketing (signed-in users) to maintain message continuity across devices

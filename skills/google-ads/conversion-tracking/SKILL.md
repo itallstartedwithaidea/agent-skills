@@ -1,7 +1,10 @@
 ---
 name: conversion-tracking
 description: >-
-  The Conversion Tracking skill provides end-to-end management of Google Ads conversion measurement infrastructure.
+  Use when the user wants to set up, check or fix Google Ads conversion tracking on a website:
+  Google tag, Tag Manager, GA4 import, counting, conversion windows, primary versus secondary,
+  attribution, or missing and double-counted conversions. For CRM and offline sales use offline-
+  enhanced-conversions.
 ---
 
 # Conversion Tracking
@@ -221,12 +224,12 @@ For accounts with offline conversions, Buddy™ manages the automated import pip
 ## Best Practices
 
 1. Validate conversion tracking monthly by comparing Google Ads data against backend/CRM records
-2. Use enhanced conversions to recover 5-15% of conversions lost to cookie restrictions
+2. Turn on enhanced conversions to recover some of the conversions lost to cookie restrictions
 3. Set conversion counting to "one" for lead-gen and "every" for e-commerce
 4. Configure conversion windows to match your actual sales cycle length
 5. Use conversion value rules to differentiate high-value segments without changing tag code
 6. Import offline conversions within 24 hours of the qualifying event when possible
-7. Use data-driven attribution when eligible (300+ conversions/month) for most accurate credit assignment
+7. Use data-driven attribution. Google no longer sets a minimum volume for it, and last click is the only other model left
 8. Create a clear hierarchy: primary conversions for bidding, secondary for observation only
 9. Deduplicate conversions using unique transaction IDs to prevent inflated reporting
 10. Monitor the Google Ads tag diagnostics page weekly for tag health status
@@ -242,6 +245,7 @@ For accounts with offline conversions, Buddy™ manages the automated import pip
 
 ## Related Skills
 
+- [Offline and Enhanced Conversions](../offline-enhanced-conversions/) - CRM and phone sales, and the 2026 move to the Data Manager API
 - [Google Ads Audit](../google-ads-audit/) - Conversion tracking validation is a foundational audit category
 - [Budget Optimization](../budget-optimization/) - Accurate conversion data is essential for reliable budget allocation
 - [Remarketing Strategy](../remarketing-strategy/) - Conversion events define post-conversion audience segments

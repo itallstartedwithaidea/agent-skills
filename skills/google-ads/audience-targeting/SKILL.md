@@ -1,7 +1,9 @@
 ---
 name: audience-targeting
 description: >-
-  The Audience Targeting skill orchestrates Google Ads' full audience ecosystem to reach the right users at every stage of the conversion funnel.
+  Use when the user wants to choose or set up Google Ads audiences: in-market, affinity and custom
+  segments, Customer Match, site visitor lists, Performance Max audience signals, or observation
+  versus targeting. For win-back campaigns built on past visitors use remarketing-strategy.
 ---
 
 # Audience Targeting
@@ -12,7 +14,7 @@ Part of [Agent Skills™](https://github.com/itallstartedwithaidea/agent-skills)
 
 The Audience Targeting skill orchestrates Google Ads' full audience ecosystem to reach the right users at every stage of the conversion funnel. From broad prospecting with in-market and custom intent audiences to surgical remarketing with customer match and dynamic lists, this skill builds layered audience strategies that maximize reach efficiency while maintaining conversion quality.
 
-Google Ads offers an increasingly complex audience taxonomy: in-market audiences (users actively researching products), custom intent audiences (defined by keywords and URLs), custom affinity audiences (defined by interests and behaviors), similar/lookalike audiences, customer match (first-party data uploads), remarketing lists (website visitors, app users, YouTube viewers), and combined audiences (boolean logic across segments). The skill navigates this complexity by mapping each audience type to its optimal funnel position and campaign objective.
+Google Ads offers an increasingly complex audience taxonomy: in-market audiences (users actively researching products), custom intent audiences (defined by keywords and URLs), custom affinity audiences (defined by interests and behaviors), lookalike segments (Demand Gen only; Google removed similar audiences in 2023), customer match (first-party data uploads), remarketing lists (website visitors, app users, YouTube viewers), and combined audiences (boolean logic across segments). The skill navigates this complexity by mapping each audience type to its optimal funnel position and campaign objective.
 
 For Performance Max campaigns, audience signals are particularly critical. While PMax uses automated targeting, the quality of audience signals dramatically influences where Google's algorithms focus initial exploration. This skill builds optimized audience signal packages combining first-party data, custom segments, and Google audiences to accelerate PMax learning phases and improve signal quality throughout the campaign lifecycle.
 
@@ -24,7 +26,7 @@ For Performance Max campaigns, audience signals are particularly critical. While
 - User asks about "in-market audiences" or "affinity audiences"
 - User mentions "customer match" or "first-party data upload"
 - User asks about "audience signals" for Performance Max
-- User wants to "build lookalike audiences" or "similar audiences"
+- User wants to "build lookalike audiences" (Demand Gen only)
 - User mentions "audience segmentation" or "audience layering"
 - User asks to "expand reach" while maintaining conversion quality
 
@@ -42,7 +44,7 @@ flowchart TD
     C --> C1[In-Market Audiences]
     C --> C2[Custom Affinity]
     C --> C3[Demographic Targeting]
-    C --> C4[Lookalike/Similar Audiences]
+    C --> C4[Lookalike Segments\nDemand Gen only]
 
     D --> D1[Custom Intent Audiences]
     D --> D2[Website Visitor Lists\n1-30 Day Windows]
@@ -185,7 +187,7 @@ async function setupCustomerMatch(customerId, customerData) {
     },
     highLTV: {
       definition: segments.filter(c => c.ltv > segments.ltvP75),
-      usage: 'seed_for_similar_audiences',
+      usage: 'seed_for_lookalike_segments_in_demand_gen',
       bidAdjustment: '+30%'
     },
     lapsedCustomers: {
@@ -256,6 +258,8 @@ Buddy™ manages the Customer Match lifecycle, including scheduled list refreshe
 The skill integrates with the Remarketing Strategy skill for advanced retargeting orchestration, and coordinates with the Conversion Tracking skill to ensure audience membership rules fire correctly based on verified conversion events.
 
 ## Best Practices
+
+The bid adjustments in the code apply to manual bidding only. Smart Bidding ignores them, so add those audiences in observation mode.
 
 1. Layer audiences in observation mode on Search campaigns before switching to targeting mode
 2. Build remarketing lists with multiple duration windows (7, 14, 30, 90 days) for flexible targeting

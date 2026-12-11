@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="assets/images/hero-banner.png" alt="Agent Skills — 73 готовых к продакшену навыка для управления Google Ads с помощью ИИ" width="800">
+  <img src="assets/images/hero-banner.png" alt="Agent Skills — 87 готовых к продакшену навыка для управления Google Ads с помощью ИИ" width="800">
 </p>
 
 <p align="center">
-  <strong>73 готовых к продакшену навыка для управления Google Ads с помощью ИИ.</strong><br>
+  <strong>87 готовых к продакшену навыка для управления Google Ads с помощью ИИ.</strong><br>
   Создано для <a href="https://googleadsagent.ai/tools/auditor/app">Buddy Agent</a> на <a href="https://googleadsagent.ai">googleadsagent.ai</a>. Работает с Claude Code, Cursor, Codex и Gemini.
 </p>
 
@@ -101,11 +101,11 @@ npm run count
 
 ## Каталог навыков
 
-73 навыка в 10 категориях:
+87 навыка в 10 категориях:
 
 | Категория | Навыки | Что охватывает |
 |-----------|--------|----------------|
-| [Google Ads](skills/google-ads/) | 12 | Аудиты, ключевые слова, рекламные тексты, ставки, PMax, Shopping, аудитории, конверсии, бюджеты, Quality Score, ремаркетинг, анализ конкурентов |
+| [Google Ads](skills/google-ads/) | 26 | Аудиты, ключевые слова, рекламные тексты, ставки, PMax, Shopping, аудитории, конверсии, бюджеты, Quality Score, ремаркетинг, анализ конкурентов |
 | [AI Agent Engineering](skills/ai-agent-engineering/) | 10 | Инъекция базы знаний, память сущностей, мультимодельная маршрутизация, проактивный интеллект, MCP-серверы, параллельная оркестрация |
 | [Claude Mythos](skills/claude-mythos/) | 10 | Архитектура промптов, контекстная инженерия, мастерство инструментов, самовосстанавливающиеся агенты, циклы верификации, когнитивные каркасы |
 | [Software Development](skills/software-dev/) | 8 | Код-ревью, TDD, систематическая отладка, git worktrees, мозговой штурм, разработка на субагентах |
@@ -156,7 +156,7 @@ graph TB
     Tools --> PageScanner["Page Scanner"]
 
     Buddy --> Skills["Agent Skills (this repo)"]
-    Skills --> GoogleAds["Google Ads (12)"]
+    Skills --> GoogleAds["Google Ads (26)"]
     Skills --> AgentEng["AI Agent Engineering (10)"]
     Skills --> ClaudeMythos["Claude Mythos (10)"]
     Skills --> SoftwareDev["Software Dev (8)"]

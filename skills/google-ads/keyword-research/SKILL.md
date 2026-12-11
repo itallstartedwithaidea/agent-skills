@@ -1,7 +1,9 @@
 ---
 name: keyword-research
 description: >-
-  The Keyword Research skill delivers a systematic approach to keyword discovery, expansion, and optimization for Google Ads campaigns.
+  Use when the user wants new Google Ads keywords, keyword grouping, match type choices, search
+  volume and CPC estimates, or a keyword plan for a new campaign. For reviewing searches that
+  already happened, or adding negatives, use search-terms-negatives.
 ---
 
 # Keyword Research

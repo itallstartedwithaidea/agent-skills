@@ -1,7 +1,9 @@
 ---
 name: competitor-analysis
 description: >-
-  The Competitor Analysis skill transforms Google Ads auction data into actionable competitive intelligence.
+  Use when the user asks who they compete with in Google Ads, wants auction insights read, sees
+  CPCs rising or impression share falling because of competitors, or wants competitors' ads and
+  messages compared.
 ---
 
 # Competitor Analysis

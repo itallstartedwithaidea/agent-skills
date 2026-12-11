@@ -1,7 +1,9 @@
 ---
 name: budget-optimization
 description: >-
-  The Budget Optimization skill applies AI-driven forecasting and portfolio theory to allocate advertising budgets across campaigns for maximum return.
+  Use when the user asks where to spend more or less in Google Ads, how to move budget between
+  campaigns, why campaigns are limited by budget, how to pace a monthly budget, or whether to use
+  shared budgets. For bid strategies and targets use bidding-strategy.
 ---
 
 # Budget Optimization

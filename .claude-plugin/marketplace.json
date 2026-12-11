@@ -5,13 +5,13 @@
     "email": "john@googleadsagent.ai"
   },
   "metadata": {
-    "description": "73 production-ready skills for AI-powered Google Ads management by googleadsagent.ai",
-    "version": "1.1.2"
+    "description": "87 production-ready skills for AI-powered Google Ads management by googleadsagent.ai",
+    "version": "1.2.0"
   },
   "plugins": [
     {
       "name": "google-ads-skills",
-      "description": "12 Google Ads management skills: audits, keywords, ad copy, bidding, PMax, Shopping, audiences, conversions, budgets, Quality Score, remarketing, competitor analysis",
+      "description": "26 Google Ads management skills: audits, keywords, ad copy, bidding, PMax, Shopping, audiences, conversions, budgets, Quality Score, remarketing, competitor analysis, search terms, bid strategy, performance diagnosis, GAQL, safe changes, PPC math, Demand Gen, placements, experiments, offline conversions, account structure, assets, scripts, MCP setup",
       "source": "./",
       "strict": false,
       "skills": [
@@ -26,7 +26,21 @@
         "./skills/google-ads/quality-score-optimization",
         "./skills/google-ads/remarketing-strategy",
         "./skills/google-ads/competitor-analysis",
-        "./skills/google-ads/landing-page-audit"
+        "./skills/google-ads/landing-page-audit",
+        "./skills/google-ads/account-structure",
+        "./skills/google-ads/ad-assets",
+        "./skills/google-ads/bidding-strategy",
+        "./skills/google-ads/campaign-experiments",
+        "./skills/google-ads/demand-gen",
+        "./skills/google-ads/google-ads-analysis",
+        "./skills/google-ads/google-ads-math",
+        "./skills/google-ads/google-ads-mcp",
+        "./skills/google-ads/google-ads-scripts",
+        "./skills/google-ads/google-ads-write",
+        "./skills/google-ads/offline-enhanced-conversions",
+        "./skills/google-ads/performance-diagnosis",
+        "./skills/google-ads/placement-review",
+        "./skills/google-ads/search-terms-negatives"
       ]
     },
     {
@@ -95,7 +109,7 @@
     },
     {
       "name": "all-skills",
-      "description": "All 73 skills across 10 categories: Google Ads, AI Agent Engineering, Claude Mythos, Software Dev, Scientific Research, Web Frontend, Productivity, Infrastructure, Security, Media Creative",
+      "description": "All 87 skills across 10 categories: Google Ads, AI Agent Engineering, Claude Mythos, Software Dev, Scientific Research, Web Frontend, Productivity, Infrastructure, Security, Media Creative",
       "source": "./",
       "strict": false,
       "skills": [
@@ -111,6 +125,20 @@
         "./skills/google-ads/remarketing-strategy",
         "./skills/google-ads/competitor-analysis",
         "./skills/google-ads/landing-page-audit",
+        "./skills/google-ads/account-structure",
+        "./skills/google-ads/ad-assets",
+        "./skills/google-ads/bidding-strategy",
+        "./skills/google-ads/campaign-experiments",
+        "./skills/google-ads/demand-gen",
+        "./skills/google-ads/google-ads-analysis",
+        "./skills/google-ads/google-ads-math",
+        "./skills/google-ads/google-ads-mcp",
+        "./skills/google-ads/google-ads-scripts",
+        "./skills/google-ads/google-ads-write",
+        "./skills/google-ads/offline-enhanced-conversions",
+        "./skills/google-ads/performance-diagnosis",
+        "./skills/google-ads/placement-review",
+        "./skills/google-ads/search-terms-negatives",
         "./skills/ai-agent-engineering/knowledge-base-injection",
         "./skills/ai-agent-engineering/entity-memory-management",
         "./skills/ai-agent-engineering/multi-model-routing",
