@@ -67,8 +67,8 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with: { node-version: "20" }
       - run: npm ci
       - run: npx tsc --noEmit
@@ -79,8 +79,8 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with: { node-version: "20" }
       - run: npm ci
       - run: npx wrangler deploy --env staging
@@ -94,7 +94,7 @@ jobs:
       matrix:
         check: [html, links, jsonld, lighthouse]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: HTML Validation
         if: matrix.check == 'html'
         run: |
@@ -119,8 +119,8 @@ jobs:
     needs: validate
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with: { node-version: "20" }
       - run: npm ci
       - run: npx wrangler deploy --env production

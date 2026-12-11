@@ -31,9 +31,9 @@ The 300+ assistant presets encode domain-specific system prompts, temperature se
 graph TD
     A[User Message] --> B[Task Classifier]
     B --> C{Task Type}
-    C -->|Complex Reasoning| D[Claude 4 / GPT-4o]
+    C -->|Complex Reasoning| D[Claude Opus 5.5 / GPT-6.2 Sol]
     C -->|Code Generation| E[Claude 4 / Codestral]
-    C -->|Translation| F[GPT-4o-mini / Gemini Flash]
+    C -->|Translation| F[GPT-6 Luna / Gemini Flash]
     C -->|Simple Format| G[Haiku / Flash]
     D --> H[Apply Preset: System Prompt + Params]
     E --> H
@@ -59,12 +59,12 @@ interface ModelConfig {
 }
 
 const MODEL_REGISTRY: ModelConfig[] = [
-  { provider: "anthropic", model: "claude-sonnet-4-20250514", maxTokens: 8192,
-    costPer1kInput: 0.003, costPer1kOutput: 0.015, capabilities: ["reasoning", "code", "analysis"] },
-  { provider: "openai", model: "gpt-4o-mini", maxTokens: 4096,
-    costPer1kInput: 0.00015, costPer1kOutput: 0.0006, capabilities: ["general", "translation", "format"] },
-  { provider: "google", model: "gemini-2.0-flash", maxTokens: 8192,
-    costPer1kInput: 0.0001, costPer1kOutput: 0.0004, capabilities: ["general", "fast", "multimodal"] },
+  { provider: "anthropic", model: "claude-sonnet-5-5", maxTokens: 16000,
+    costPer1kInput: 0.002, costPer1kOutput: 0.01, capabilities: ["reasoning", "code", "analysis"] },
+  { provider: "openai", model: "gpt-6-luna", maxTokens: 8192,
+    costPer1kInput: 0.0001, costPer1kOutput: 0.0005, capabilities: ["general", "translation", "format"] },
+  { provider: "google", model: "gemini-3.8-flash", maxTokens: 8192,
+    costPer1kInput: 0.0015, costPer1kOutput: 0.0075, capabilities: ["general", "fast", "multimodal"] },
 ];
 
 interface AssistantPreset {

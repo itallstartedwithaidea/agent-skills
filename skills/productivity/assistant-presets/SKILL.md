@@ -98,7 +98,7 @@ Severities: CRITICAL, HIGH, MEDIUM, LOW`,
       output: "[CRITICAL] app.ts:12 - Parsing untrusted user input without try-catch\n- Suggested fix: Wrap in try-catch with input validation",
     },
   ],
-  parameters: { model: "claude-sonnet-4-20250514", temperature: 0.2, topP: 0.9, maxTokens: 4096 },
+  parameters: { model: "claude-sonnet-5-5", maxTokens: 8192 },
   outputFormat: { type: "markdown" },
   tools: ["read_file", "grep", "git_diff"],
   guardrails: {

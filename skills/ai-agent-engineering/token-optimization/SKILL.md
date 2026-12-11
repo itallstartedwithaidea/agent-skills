@@ -31,7 +31,7 @@ Token optimization is not about being cheap — it is about being efficient. An 
 graph TD
     A[Incoming Task] --> B[Complexity Classifier]
     B -->|Simple| C[Fast Model<br/>Haiku/Flash]
-    B -->|Medium| D[Balanced Model<br/>Sonnet/GPT-4o]
+    B -->|Medium| D[Balanced Model<br/>Sonnet/GPT-6.2 Sol]
     B -->|Complex| E[Premium Model<br/>Opus/o1]
     C --> F[Prompt Compressor]
     D --> F
@@ -77,9 +77,9 @@ class ComplexityClassifier:
 
     def select_model(self, complexity: str) -> dict:
         models = {
-            "simple": {"name": "claude-haiku", "cost_per_1k": 0.00025, "max_tokens": 1024},
-            "medium": {"name": "claude-sonnet", "cost_per_1k": 0.003, "max_tokens": 4096},
-            "complex": {"name": "claude-opus", "cost_per_1k": 0.015, "max_tokens": 8192},
+            "simple": {"name": "claude-haiku-5-5", "cost_per_1k": 0.0001, "max_tokens": 4096},
+            "medium": {"name": "claude-sonnet-5-5", "cost_per_1k": 0.002, "max_tokens": 8192},
+            "complex": {"name": "claude-opus-5-5", "cost_per_1k": 0.004, "max_tokens": 16000},
         }
         return models[complexity]
 ```

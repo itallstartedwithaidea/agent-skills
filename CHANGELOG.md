@@ -4,6 +4,13 @@ All notable changes to Agent Skills will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.2] - 2026-12-10
+
+### Changed
+
+- **Model names and prices** — Skill examples use Claude 5.5, GPT-6 and Gemini 4 / 3.8 in place of retired models, with current prices per token.
+- **GitHub Actions** — Workflow examples and our own CI use the current action versions.
+
 ## [1.1.1] - 2026-12-10
 
 ### Fixed

@@ -12,7 +12,7 @@ Part of [Agent Skills™](https://github.com/itallstartedwithaidea/agent-skills)
 
 Multi-Model Routing is the intelligent dispatch of agent tasks to the optimal model provider based on task characteristics, cost constraints, latency requirements, and availability. Production AI systems that rely on a single model provider are fragile and expensive. Multi-Model Routing creates a resilient, cost-efficient agent architecture that leverages the strengths of Claude, GPT, Gemini, and open-source models, automatically selecting the best model for each task and failing over gracefully when a provider is unavailable.
 
-This skill documents the multi-model routing architecture powering the Buddy™ agent at [googleadsagent.ai™](https://googleadsagent.ai), which routes between Claude (primary — strongest reasoning), GPT-4o (secondary — strong function calling), and Gemini (tertiary — large context, low cost) based on task classification. The routing layer reduced costs by 45% compared to using Claude for all tasks while maintaining equivalent quality scores, because many subtasks (formatting, summarization, data extraction) perform identically on cheaper models.
+This skill documents the multi-model routing architecture powering the Buddy™ agent at [googleadsagent.ai™](https://googleadsagent.ai), which routes between Claude (primary — strongest reasoning), GPT (secondary — strong function calling), and Gemini (tertiary — large context, low cost) based on task classification. The routing layer reduced costs by 45% compared to using Claude for all tasks while maintaining equivalent quality scores, because many subtasks (formatting, summarization, data extraction) perform identically on cheaper models.
 
 The routing decision incorporates four factors: model strengths (code reasoning, long context, structured output, creative writing), cost per token (varies 100x between model tiers), latency targets (real-time vs. batch), and availability (rate limits, outages, degraded performance). A circuit breaker pattern ensures that temporary provider issues don't cascade into user-facing failures.
 
@@ -32,9 +32,9 @@ graph TD
     A[Incoming Task] --> B[Task Classifier]
     B --> C{Task Type}
     C -->|Code Reasoning| D[Claude Sonnet/Opus]
-    C -->|Structured Extraction| E[GPT-4o / Claude Haiku]
+    C -->|Structured Extraction| E[GPT-6.2 Sol / Claude Haiku]
     C -->|Long Context| F[Gemini Pro]
-    C -->|Simple Format| G[Claude Haiku / GPT-4o-mini]
+    C -->|Simple Format| G[Claude Haiku / GPT-6 Luna]
     
     D --> H{Provider Available?}
     E --> H
@@ -79,9 +79,9 @@ const PROVIDERS: ModelProvider[] = [
     id: "anthropic",
     name: "Anthropic",
     models: [
-      { id: "claude-opus", strengths: ["reasoning", "code", "analysis"], costPer1kInput: 0.015, costPer1kOutput: 0.075, maxContextTokens: 200000, avgLatencyMs: 3000 },
-      { id: "claude-sonnet", strengths: ["reasoning", "code", "balanced"], costPer1kInput: 0.003, costPer1kOutput: 0.015, maxContextTokens: 200000, avgLatencyMs: 1500 },
-      { id: "claude-haiku", strengths: ["speed", "extraction", "formatting"], costPer1kInput: 0.00025, costPer1kOutput: 0.00125, maxContextTokens: 200000, avgLatencyMs: 500 },
+      { id: "claude-opus-5-5", strengths: ["reasoning", "code", "analysis"], costPer1kInput: 0.004, costPer1kOutput: 0.02, maxContextTokens: 1000000, avgLatencyMs: 3000 },
+      { id: "claude-sonnet-5-5", strengths: ["reasoning", "code", "balanced"], costPer1kInput: 0.002, costPer1kOutput: 0.01, maxContextTokens: 1000000, avgLatencyMs: 1500 },
+      { id: "claude-haiku-5-5", strengths: ["speed", "extraction", "formatting"], costPer1kInput: 0.0001, costPer1kOutput: 0.0005, maxContextTokens: 1000000, avgLatencyMs: 500 },
     ],
     circuitBreaker: { failures: 0, lastFailure: 0, state: "closed" },
   },
@@ -89,8 +89,8 @@ const PROVIDERS: ModelProvider[] = [
     id: "openai",
     name: "OpenAI",
     models: [
-      { id: "gpt-4o", strengths: ["function-calling", "structured-output", "general"], costPer1kInput: 0.005, costPer1kOutput: 0.015, maxContextTokens: 128000, avgLatencyMs: 1200 },
-      { id: "gpt-4o-mini", strengths: ["speed", "extraction", "formatting"], costPer1kInput: 0.00015, costPer1kOutput: 0.0006, maxContextTokens: 128000, avgLatencyMs: 400 },
+      { id: "gpt-6.2-sol", strengths: ["function-calling", "structured-output", "general"], costPer1kInput: 0.002, costPer1kOutput: 0.01, maxContextTokens: 1050000, avgLatencyMs: 1200 },
+      { id: "gpt-6-luna", strengths: ["speed", "extraction", "formatting"], costPer1kInput: 0.0001, costPer1kOutput: 0.0005, maxContextTokens: 1050000, avgLatencyMs: 400 },
     ],
     circuitBreaker: { failures: 0, lastFailure: 0, state: "closed" },
   },
@@ -98,7 +98,7 @@ const PROVIDERS: ModelProvider[] = [
     id: "google",
     name: "Google",
     models: [
-      { id: "gemini-pro", strengths: ["long-context", "multimodal", "general"], costPer1kInput: 0.00125, costPer1kOutput: 0.005, maxContextTokens: 1000000, avgLatencyMs: 2000 },
+      { id: "gemini-4-carbon", strengths: ["long-context", "multimodal", "general"], costPer1kInput: 0.004, costPer1kOutput: 0.02, maxContextTokens: 1048576, avgLatencyMs: 2000 },
     ],
     circuitBreaker: { failures: 0, lastFailure: 0, state: "closed" },
   },
@@ -110,12 +110,12 @@ const PROVIDERS: ModelProvider[] = [
 ```python
 class MultiModelRouter:
     TASK_MODEL_MAP = {
-        "code_reasoning": ["claude-sonnet", "claude-opus", "gpt-4o"],
-        "structured_extraction": ["claude-haiku", "gpt-4o-mini", "gpt-4o"],
-        "long_context": ["gemini-pro", "claude-sonnet", "gpt-4o"],
-        "simple_formatting": ["claude-haiku", "gpt-4o-mini", "gemini-pro"],
-        "creative_writing": ["claude-opus", "claude-sonnet", "gpt-4o"],
-        "analysis": ["claude-sonnet", "gpt-4o", "gemini-pro"],
+        "code_reasoning": ["claude-sonnet-5-5", "claude-opus-5-5", "gpt-6.2-sol"],
+        "structured_extraction": ["claude-haiku-5-5", "gpt-6-luna", "gpt-6.2-sol"],
+        "long_context": ["gemini-4-carbon", "claude-sonnet-5-5", "gpt-6.2-sol"],
+        "simple_formatting": ["claude-haiku-5-5", "gpt-6-luna", "gemini-4-carbon"],
+        "creative_writing": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"],
+        "analysis": ["claude-sonnet-5-5", "gpt-6.2-sol", "gemini-4-carbon"],
     }
 
     def __init__(self, providers: dict, circuit_breakers: dict):
@@ -123,7 +123,7 @@ class MultiModelRouter:
         self.breakers = circuit_breakers
 
     def route(self, task_type: str, constraints: dict = None) -> str:
-        candidates = self.TASK_MODEL_MAP.get(task_type, ["claude-sonnet"])
+        candidates = self.TASK_MODEL_MAP.get(task_type, ["claude-sonnet-5-5"])
         constraints = constraints or {}
 
         for model_id in candidates:
@@ -205,7 +205,7 @@ class UnifiedModelClient:
 1. **Map model strengths empirically** — benchmark each model on your specific task types; published benchmarks rarely reflect domain-specific performance.
 2. **Implement circuit breakers per provider** — don't let one provider's outage cascade into retry storms; fail fast and fall over to alternatives.
 3. **Track cost per successful task** — raw token costs are misleading; measure total cost including retries, fallbacks, and failed attempts.
-4. **Use the cheapest model that meets quality thresholds** — for many tasks, a Haiku-class model produces identical results to an Opus-class model at 1/60th the cost.
+4. **Use the cheapest model that meets quality thresholds** — for many tasks, a Haiku-class model produces identical results to an Opus-class model at 1/40th the cost.
 5. **Normalize message formats across providers** — maintain a unified message format internally and translate to provider-specific formats at the adapter layer.
 6. **Log routing decisions for analysis** — every routing decision should be logged with the task type, selected model, constraints, and outcome for continuous router optimization.
 7. **Review fallback chains quarterly** — model capabilities, pricing, and availability change frequently; update your provider registry and routing maps accordingly.
