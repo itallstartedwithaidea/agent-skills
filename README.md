@@ -98,7 +98,7 @@ Then install by category:
 ```
 /plugin install google-ads-skills@googleadsagent-skills
 /plugin install ai-agent-engineering-skills@googleadsagent-skills
-/plugin install claude-mythos-skills@googleadsagent-skills
+/plugin install mythos-skills@googleadsagent-skills
 /plugin install software-dev-skills@googleadsagent-skills
 /plugin install security-skills@googleadsagent-skills
 /plugin install all-skills@googleadsagent-skills

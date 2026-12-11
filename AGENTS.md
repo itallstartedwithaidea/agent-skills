@@ -15,7 +15,7 @@ This repository contains **Agent Skills™**, the definitive open-source skills 
 - `CONTRIBUTING.md` — Contribution guide
 - `docs/skill-format.md` — SKILL.md specification
 - `docs/architecture.md` — System architecture documentation
-- `docs/api-reference.md` — Buddy™ Agent API reference
+- `docs/api-reference.md` — How to connect agents to live Google Ads data
 
 ## Conventions
 

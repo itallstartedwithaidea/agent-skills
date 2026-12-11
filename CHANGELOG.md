@@ -4,6 +4,15 @@ All notable changes to Agent Skills will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.1] - 2026-12-10
+
+### Fixed
+
+- **Plugin marketplace** — Claude Code rejects plugin names that start with `claude-`, so the marketplace failed validation. `claude-mythos-skills` is now `mythos-skills`.
+- **API reference** — Removed endpoints that don't exist. The page now points to the MCP servers that connect agents to live Google Ads data.
+- **Google Ads Audit skill** — Budget field is `campaign_budget.amount_micros`.
+- **Pull request template** — Links to the format spec, contributing guide and code of conduct.
+
 ## [1.1.0] - 2026-04-12
 
 ### Fixed

@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "73 production-ready skills for AI-powered Google Ads management by googleadsagent.ai",
-    "version": "1.1.0"
+    "version": "1.1.1"
   },
   "plugins": [
     {
@@ -48,7 +48,7 @@
       ]
     },
     {
-      "name": "claude-mythos-skills",
+      "name": "mythos-skills",
       "description": "10 Claude-specific skills: prompt architecture, context engineering, tool mastery, self-healing agents, verification loops, cognitive scaffolding",
       "source": "./",
       "strict": false,

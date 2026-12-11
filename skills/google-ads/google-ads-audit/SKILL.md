@@ -111,7 +111,7 @@ async function runFullAudit(customerId, credentials) {
 async function extractAccountData(customer) {
   const campaigns = await customer.query(`
     SELECT campaign.id, campaign.name, campaign.status,
-           campaign.bidding_strategy_type, campaign.budget.amount_micros,
+           campaign.bidding_strategy_type, campaign_budget.amount_micros,
            metrics.impressions, metrics.clicks, metrics.cost_micros,
            metrics.conversions, metrics.conversions_value
     FROM campaign
