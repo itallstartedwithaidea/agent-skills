@@ -98,7 +98,7 @@ Then install by category:
 ```
 /plugin install google-ads-skills@googleadsagent-skills
 /plugin install ai-agent-engineering-skills@googleadsagent-skills
-/plugin install mythos-skills@googleadsagent-skills
+/plugin install prompt-engineering-skills@googleadsagent-skills
 /plugin install software-dev-skills@googleadsagent-skills
 /plugin install security-skills@googleadsagent-skills
 /plugin install all-skills@googleadsagent-skills
@@ -155,7 +155,7 @@ Each `SKILL.md` is self-contained. Point your agent at it, and it has everything
 |----------|--------|----------------|
 | [Google Ads](skills/google-ads/) | 26 | Audits, keywords, ad copy, bidding, PMax, Shopping, audiences, conversions, budgets, Quality Score, remarketing, competitor analysis, search terms and negatives, bid strategy, diagnosing drops, GAQL reporting, safe changes, PPC math, Demand Gen, placements, experiments, offline conversions, account structure, assets, Google Ads Scripts, MCP setup |
 | [AI Agent Engineering](skills/ai-agent-engineering/) | 10 | Knowledge base injection, entity memory, multi-model routing, proactive intelligence, MCP servers, parallel orchestration |
-| [Claude Mythos](skills/claude-mythos/) | 10 | Prompt architecture, context engineering, tool mastery, self-healing agents, verification loops, cognitive scaffolding |
+| [Prompt & Context Engineering](skills/prompt-context-engineering/) | 10 | Prompt architecture, context engineering, tool mastery, self-healing agents, verification loops, cognitive scaffolding |
 | [Software Development](skills/software-dev/) | 8 | Code review, TDD, systematic debugging, git worktrees, brainstorming, subagent-driven development |
 | [Scientific Research](skills/scientific-research/) | 8 | Data analysis, machine learning, bioinformatics, cheminformatics, geospatial analysis, scientific writing |
 | [Web Frontend](skills/web-frontend/) | 6 | React best practices, React Native, view transitions, edge deployment, composition patterns, web design |
@@ -207,7 +207,7 @@ graph TB
     Buddy --> Skills["Agent Skills (this repo)"]
     Skills --> GoogleAds["Google Ads (26)"]
     Skills --> AgentEng["AI Agent Engineering (10)"]
-    Skills --> ClaudeMythos["Claude Mythos (10)"]
+    Skills --> PromptContext["Prompt & Context Engineering (10)"]
     Skills --> SoftwareDev["Software Dev (8)"]
     Skills --> OtherCats["+ 6 more categories"]
 

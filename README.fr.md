@@ -107,7 +107,7 @@ Après le clonage, dirigez votre agent IA vers le répertoire `skills/`. Chaque 
 |-----------|-------------|-------------------|
 | [Google Ads](skills/google-ads/) | 26 | Audits, mots-clés, textes publicitaires, enchères, PMax, Shopping, audiences, conversions, budgets, Quality Score, remarketing, analyse concurrentielle |
 | [AI Agent Engineering](skills/ai-agent-engineering/) | 10 | Injection de base de connaissances, mémoire d'entités, routage multi-modèles, intelligence proactive, serveurs MCP, orchestration parallèle |
-| [Claude Mythos](skills/claude-mythos/) | 10 | Architecture de prompts, ingénierie de contexte, maîtrise des outils, agents auto-réparateurs, boucles de vérification, échafaudage cognitif |
+| [Prompt & Context Engineering](skills/prompt-context-engineering/) | 10 | Architecture de prompts, ingénierie de contexte, maîtrise des outils, agents auto-réparateurs, boucles de vérification, échafaudage cognitif |
 | [Software Development](skills/software-dev/) | 8 | Revue de code, TDD, débogage systématique, git worktrees, brainstorming, développement piloté par sous-agents |
 | [Scientific Research](skills/scientific-research/) | 8 | Analyse de données, apprentissage automatique, bio-informatique, chimio-informatique, analyse géospatiale, rédaction scientifique |
 | [Web Frontend](skills/web-frontend/) | 6 | Bonnes pratiques React, React Native, transitions de vues, déploiement en périphérie, patterns de composition, design web |
@@ -158,7 +158,7 @@ graph TB
     Buddy --> Skills["Agent Skills (this repo)"]
     Skills --> GoogleAds["Google Ads (26)"]
     Skills --> AgentEng["AI Agent Engineering (10)"]
-    Skills --> ClaudeMythos["Claude Mythos (10)"]
+    Skills --> PromptContext["Prompt & Context Engineering (10)"]
     Skills --> SoftwareDev["Software Dev (8)"]
     Skills --> OtherCats["+ 6 more categories"]
 

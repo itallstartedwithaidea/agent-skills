@@ -28,7 +28,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
-- **Plugin marketplace** — Claude Code rejects plugin names that start with `claude-`, so the marketplace failed validation. `claude-mythos-skills` is now `mythos-skills`.
+- **Plugin marketplace** — Claude Code rejects plugin names that start with `claude-`, so the marketplace failed validation. `claude-prompt-engineering-skills` is now `prompt-engineering-skills`.
 - **API reference** — Removed endpoints that don't exist. The page now points to the MCP servers that connect agents to live Google Ads data.
 - **Google Ads Audit skill** — Budget field is `campaign_budget.amount_micros`.
 - **Pull request template** — Links to the format spec, contributing guide and code of conduct.
@@ -65,7 +65,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - 73 production-ready skills across 10 categories
 - Google Ads (12 skills)
 - AI Agent Engineering (10 skills)
-- Claude Mythos (10 skills)
+- Prompt & Context Engineering (10 skills)
 - Software Development (8 skills)
 - Scientific Research (8 skills)
 - Web Frontend (6 skills)

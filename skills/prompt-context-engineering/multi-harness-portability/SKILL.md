@@ -159,7 +159,7 @@ jobs:
       - name: Install skill for ${{ matrix.platform }}
         run: |
           python scripts/install_skill.py \
-            --skill skills/claude-mythos/context-engineering/SKILL.md \
+            --skill skills/prompt-context-engineering/context-engineering/SKILL.md \
             --platform ${{ matrix.platform }} \
             --root ./test-project
       - name: Validate installation

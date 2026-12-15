@@ -107,7 +107,7 @@ npm run count
 |------|--------|----------|
 | [Google Ads](skills/google-ads/) | 26 | 审计、关键词、广告文案、出价、PMax、Shopping、受众、转化、预算、Quality Score、再营销、竞争对手分析 |
 | [AI Agent Engineering](skills/ai-agent-engineering/) | 10 | 知识库注入、实体记忆、多模型路由、主动智能、MCP 服务器、并行编排 |
-| [Claude Mythos](skills/claude-mythos/) | 10 | 提示词架构、上下文工程、工具精通、自修复代理、验证循环、认知脚手架 |
+| [Prompt & Context Engineering](skills/prompt-context-engineering/) | 10 | 提示词架构、上下文工程、工具精通、自修复代理、验证循环、认知脚手架 |
 | [Software Development](skills/software-dev/) | 8 | 代码审查、TDD、系统化调试、git worktrees、头脑风暴、子代理驱动开发 |
 | [Scientific Research](skills/scientific-research/) | 8 | 数据分析、机器学习、生物信息学、化学信息学、地理空间分析、科学写作 |
 | [Web Frontend](skills/web-frontend/) | 6 | React 最佳实践、React Native、视图过渡、边缘部署、组合模式、网页设计 |
@@ -158,7 +158,7 @@ graph TB
     Buddy --> Skills["Agent Skills (this repo)"]
     Skills --> GoogleAds["Google Ads (26)"]
     Skills --> AgentEng["AI Agent Engineering (10)"]
-    Skills --> ClaudeMythos["Claude Mythos (10)"]
+    Skills --> PromptContext["Prompt & Context Engineering (10)"]
     Skills --> SoftwareDev["Software Dev (8)"]
     Skills --> OtherCats["+ 6 more categories"]
 

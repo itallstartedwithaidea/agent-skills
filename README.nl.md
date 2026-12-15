@@ -107,7 +107,7 @@ Na het klonen wijs je je AI-agent naar de `skills/`-map. Elk `SKILL.md`-bestand 
 |-----------|--------|---------------|
 | [Google Ads](skills/google-ads/) | 26 | Audits, zoekwoorden, advertentieteksten, biedingen, PMax, Shopping, doelgroepen, conversies, budgetten, Quality Score, remarketing, concurrentieanalyse |
 | [AI Agent Engineering](skills/ai-agent-engineering/) | 10 | Kennisbank-injectie, entiteitsgeheugen, multi-model routing, proactieve intelligentie, MCP-servers, parallelle orkestratie |
-| [Claude Mythos](skills/claude-mythos/) | 10 | Promptarchitectuur, context-engineering, toolbeheersing, zelfherstellende agents, verificatielussen, cognitieve ondersteuning |
+| [Prompt & Context Engineering](skills/prompt-context-engineering/) | 10 | Promptarchitectuur, context-engineering, toolbeheersing, zelfherstellende agents, verificatielussen, cognitieve ondersteuning |
 | [Software Development](skills/software-dev/) | 8 | Codebeoordeling, TDD, systematisch debuggen, git worktrees, brainstormen, subagent-gestuurde ontwikkeling |
 | [Scientific Research](skills/scientific-research/) | 8 | Data-analyse, machine learning, bio-informatica, cheminformatica, geospatiale analyse, wetenschappelijk schrijven |
 | [Web Frontend](skills/web-frontend/) | 6 | React best practices, React Native, view transitions, edge-deployment, compositiepatronen, webdesign |
@@ -158,7 +158,7 @@ graph TB
     Buddy --> Skills["Agent Skills (this repo)"]
     Skills --> GoogleAds["Google Ads (26)"]
     Skills --> AgentEng["AI Agent Engineering (10)"]
-    Skills --> ClaudeMythos["Claude Mythos (10)"]
+    Skills --> PromptContext["Prompt & Context Engineering (10)"]
     Skills --> SoftwareDev["Software Dev (8)"]
     Skills --> OtherCats["+ 6 more categories"]
 

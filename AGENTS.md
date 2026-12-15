@@ -6,7 +6,7 @@ This repository contains **Agent Skills™**, the definitive open-source skills 
 
 - Skills are located in the `skills/` directory, organized by category
 - Each skill has a `SKILL.md` file following the standardized format
-- 10 categories: google-ads, ai-agent-engineering, claude-mythos, software-dev, scientific-research, web-frontend, productivity, infrastructure, security, media-creative
+- 10 categories: google-ads, ai-agent-engineering, prompt-context-engineering, software-dev, scientific-research, web-frontend, productivity, infrastructure, security, media-creative
 - 87 total skills across all categories
 
 ## Key Files

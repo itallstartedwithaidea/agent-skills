@@ -107,7 +107,7 @@ npm run count
 |----------|---------|-------------|
 | [Google Ads](skills/google-ads/) | 26 | 감사, 키워드, 광고 문구, 입찰, PMax, Shopping, 잠재고객, 전환, 예산, Quality Score, 리마케팅, 경쟁사 분석 |
 | [AI Agent Engineering](skills/ai-agent-engineering/) | 10 | 지식 베이스 주입, 엔티티 메모리, 멀티 모델 라우팅, 선제적 인텔리전스, MCP 서버, 병렬 오케스트레이션 |
-| [Claude Mythos](skills/claude-mythos/) | 10 | 프롬프트 아키텍처, 컨텍스트 엔지니어링, 도구 숙달, 자가 복구 에이전트, 검증 루프, 인지 스캐폴딩 |
+| [Prompt & Context Engineering](skills/prompt-context-engineering/) | 10 | 프롬프트 아키텍처, 컨텍스트 엔지니어링, 도구 숙달, 자가 복구 에이전트, 검증 루프, 인지 스캐폴딩 |
 | [Software Development](skills/software-dev/) | 8 | 코드 리뷰, TDD, 체계적 디버깅, git worktrees, 브레인스토밍, 서브에이전트 기반 개발 |
 | [Scientific Research](skills/scientific-research/) | 8 | 데이터 분석, 머신 러닝, 생물정보학, 화학정보학, 지리공간 분석, 과학 논문 작성 |
 | [Web Frontend](skills/web-frontend/) | 6 | React 모범 사례, React Native, view transitions, 엣지 배포, 컴포지션 패턴, 웹 디자인 |
@@ -158,7 +158,7 @@ graph TB
     Buddy --> Skills["Agent Skills (this repo)"]
     Skills --> GoogleAds["Google Ads (26)"]
     Skills --> AgentEng["AI Agent Engineering (10)"]
-    Skills --> ClaudeMythos["Claude Mythos (10)"]
+    Skills --> PromptContext["Prompt & Context Engineering (10)"]
     Skills --> SoftwareDev["Software Dev (8)"]
     Skills --> OtherCats["+ 6 more categories"]
 
