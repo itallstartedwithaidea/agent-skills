@@ -23,4 +23,4 @@ The skills work from data you paste in. With a Google Ads connector such as [Bud
 
 MIT. See [LICENSE](LICENSE).
 
-Built by [John Williams](https://itallstartedwithaidea.com), It All Started With An Idea.
+Built by [Ahmeego](https://ahmeego.com).

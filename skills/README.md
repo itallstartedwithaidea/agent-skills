@@ -29,4 +29,4 @@ Smaller bundles by category are listed in the [repository README](https://github
 
 MIT. See [LICENSE](LICENSE).
 
-Built by [John Williams](https://itallstartedwithaidea.com), It All Started With An Idea.
+Built by [Ahmeego](https://ahmeego.com).
