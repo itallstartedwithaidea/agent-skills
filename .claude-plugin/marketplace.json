@@ -10,6 +10,11 @@
   },
   "plugins": [
     {
+      "name": "ahmeego-agent-skills",
+      "description": "All 87 skills in 10 categories, as one plugin",
+      "source": "./skills"
+    },
+    {
       "name": "google-ads-skills",
       "description": "26 Google Ads management skills: audits, keywords, ad copy, bidding, PMax, Shopping, audiences, conversions, budgets, Quality Score, remarketing, competitor analysis, search terms, bid strategy, performance diagnosis, GAQL, safe changes, PPC math, Demand Gen, placements, experiments, offline conversions, account structure, assets, scripts, MCP setup",
       "source": "./",
