@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin.json",
+  "name": "ahmeego-ads-skills",
+  "displayName": "Ahmeego Ads Skills",
+  "version": "1.3.0",
+  "description": "26 Google Ads skills: account audits, search terms and negatives, bidding, Performance Max, Shopping, Demand Gen, conversion tracking, experiments, Quality Score, PPC math and a confirm-first routine for account changes.",
+  "author": { "name": "John Williams", "url": "https://itallstartedwithaidea.com" },
+  "homepage": "https://github.com/itallstartedwithaidea/agent-skills/tree/main/skills/google-ads",
+  "repository": "https://github.com/itallstartedwithaidea/agent-skills",
+  "license": "MIT",
+  "keywords": ["google-ads", "ppc", "advertising", "paid-search", "performance-max", "shopping-ads", "conversion-tracking"],
+  "skills": ["./"]
+}
