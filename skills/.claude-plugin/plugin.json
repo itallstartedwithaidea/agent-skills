@@ -32,5 +32,8 @@
     "./scientific-research/",
     "./media-creative/",
     "./productivity/"
-  ]
+  ],
+  "privacyPolicyUrl": "https://ahmeego.com/privacy/",
+  "termsOfServiceUrl": "https://ahmeego.com/terms/",
+  "supportUrl": "https://github.com/itallstartedwithaidea/agent-skills/issues"
 }
