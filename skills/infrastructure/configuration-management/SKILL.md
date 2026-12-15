@@ -1,7 +1,7 @@
 ---
 name: configuration-management
 description: >-
-  Configuration Management implements dynamic configuration with hot-reload capability, inspired by Nacos configuration management patterns.
+  Implements dynamic configuration with hot reload, following Nacos patterns. Use when settings must change without a redeploy, or when several services share configuration.
 ---
 
 # Configuration Management

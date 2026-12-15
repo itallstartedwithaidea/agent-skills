@@ -1,7 +1,7 @@
 ---
 name: token-optimization
 description: >-
-  Token Optimization is the systematic reduction of token expenditure across agent operations without sacrificing output quality.
+  Reduces token spend across prompts, context and tool output without lowering quality. Use when an agent hits context limits, costs too much per run, or carries long tool results it doesn't need.
 ---
 
 # Token Optimization

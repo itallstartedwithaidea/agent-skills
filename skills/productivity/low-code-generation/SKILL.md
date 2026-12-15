@@ -1,7 +1,7 @@
 ---
 name: low-code-generation
 description: >-
-  Low-Code Generation uses AI to produce forms, tables, dashboards, and workflow UIs from natural language descriptions or schema definitions.
+  Generates forms, tables, dashboards and workflow UIs from a plain-language description or a schema. Use when you need a working admin screen or data-entry UI quickly.
 ---
 
 # Low-Code Generation

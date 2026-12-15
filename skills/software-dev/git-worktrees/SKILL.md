@@ -1,7 +1,7 @@
 ---
 name: git-worktrees
 description: >-
-  Git Worktrees enables parallel development by maintaining multiple checked-out branches simultaneously in separate directories.
+  Works on several branches at once using separate git worktree directories. Use when starting work that should not disturb the current checkout, or when running parallel tasks in one repo.
 ---
 
 # Git Worktrees

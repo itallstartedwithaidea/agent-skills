@@ -1,7 +1,7 @@
 ---
 name: proactive-intelligence
 description: >-
-  Proactive Intelligence enables agents to autonomously seek out external information — web searches, API re-pulls, data freshness checks — during analysis without waiting for explicit user requests
+  Has the agent fetch fresh outside information (web search, API re-pulls, data freshness checks) during analysis without being asked. Use when answers depend on current data, or when stale context would lead to a wrong conclusion.
 ---
 
 # Proactive Intelligence

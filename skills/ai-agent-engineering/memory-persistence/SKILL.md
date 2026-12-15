@@ -1,7 +1,7 @@
 ---
 name: memory-persistence
 description: >-
-  Memory Persistence enables AI agents to maintain knowledge across sessions, transforming stateless inference calls into stateful, continuously improving systems.
+  Stores and recalls agent knowledge between sessions using files, key-value stores or vector search. Use when an agent should remember facts, preferences or decisions the next time it runs.
 ---
 
 # Memory Persistence

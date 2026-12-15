@@ -1,7 +1,7 @@
 ---
 name: research-methodology
 description: >-
-  Research Methodology guides the agent through the complete scientific research lifecycle: hypothesis generation from literature gaps, experimental design with proper controls, systematic literature review, data collection protocols, and peer review preparation.
+  Guides a research project from hypothesis and experimental design through literature review, data collection and analysis. Use when planning a study or checking that a design has proper controls.
 ---
 
 # Research Methodology

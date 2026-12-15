@@ -1,7 +1,7 @@
 ---
 name: anthropic-tool-mastery
 description: >-
-  Anthropic Tool Mastery is the definitive skill for leveraging Claude's native tool_use capability to its fullest potential.
+  Covers Claude's tool use in depth: tool definitions, schemas, parallel calls, tool results and error handling. Use when defining tools for Claude, or when Claude calls a tool wrongly or not at all.
 ---
 
 # Anthropic Tool Mastery

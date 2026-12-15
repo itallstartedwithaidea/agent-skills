@@ -1,7 +1,7 @@
 ---
 name: test-driven-development
 description: >-
-  Test-Driven Development enforces the RED-GREEN-REFACTOR discipline on every code change an agent produces.
+  Applies red-green-refactor to every code change: write a failing test, make it pass, then clean up. Use when adding a feature or fixing a bug that should be covered by tests.
 ---
 
 # Test-Driven Development

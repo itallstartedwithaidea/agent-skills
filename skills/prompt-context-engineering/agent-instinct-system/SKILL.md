@@ -1,7 +1,7 @@
 ---
 name: agent-instinct-system
 description: >-
-  The Agent Instinct System implements pre-cognitive reflexes — automatic safety checks and validations that fire before every code change, tool call, or output generation.
+  Adds automatic safety checks that run before every code change, tool call or output. Use when an agent keeps repeating avoidable mistakes, or when certain checks must never be skipped.
 ---
 
 # Agent Instinct System

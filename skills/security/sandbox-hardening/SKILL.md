@@ -1,7 +1,7 @@
 ---
 name: sandbox-hardening
 description: >-
-  Sandbox Hardening isolates agent execution environments using container sandboxing, permission boundaries, resource limits, and network segmentation.
+  Isolates agent execution with containers, permission boundaries, resource limits and network segmentation. Use when an agent runs code or commands and must not reach the host, secrets or the network.
 ---
 
 # Sandbox Hardening

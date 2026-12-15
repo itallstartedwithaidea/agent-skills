@@ -1,7 +1,7 @@
 ---
 name: ci-cd-pipelines
 description: >-
-  CI/CD Pipelines defines production-grade continuous integration and deployment workflows using GitHub Actions with wrangler deploy, link validation, HTML validation, and automated quality gates.
+  Sets up GitHub Actions pipelines with wrangler deploy, link and HTML validation, and quality gates. Use when adding or fixing a CI/CD workflow, or when a deploy should be blocked on failing checks.
 ---
 
 # CI/CD Pipelines

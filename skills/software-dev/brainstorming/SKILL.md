@@ -1,7 +1,7 @@
 ---
 name: brainstorming
 description: >-
-  Brainstorming is a Socratic design refinement skill that activates before any code is written.
+  Refines a design through questions before any code is written. Use when a request is vague, when starting a new feature, or when there are several possible approaches to weigh.
 ---
 
 # Brainstorming

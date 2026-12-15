@@ -1,7 +1,7 @@
 ---
 name: workflow-orchestration
 description: >-
-  Workflow Orchestration provides a visual AI flow-building framework with MCP plugin support, conditional branching, parallel execution, and error recovery.
+  Builds AI workflows with MCP plugins, conditional branches, parallel steps and error recovery. Use when chaining several tools or models into one repeatable flow.
 ---
 
 # Workflow Orchestration

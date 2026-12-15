@@ -1,7 +1,7 @@
 ---
 name: prompt-architecture
 description: >-
-  Prompt Architecture is the structural engineering of agent instructions.
+  Structures agent instructions: sections, ordering, examples and constraints. Use when writing or rewriting a system prompt, or when an agent follows some instructions and ignores others.
 ---
 
 # Prompt Architecture

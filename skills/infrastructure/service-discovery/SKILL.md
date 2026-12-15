@@ -1,7 +1,7 @@
 ---
 name: service-discovery
 description: >-
-  Service Discovery implements dynamic service registry, health check monitoring, and intelligent load balancing patterns inspired by Nacos for cloud-native applications.
+  Implements a service registry, health checks and load balancing, following Nacos patterns. Use when services need to find each other at runtime or route around unhealthy instances.
 ---
 
 # Service Discovery

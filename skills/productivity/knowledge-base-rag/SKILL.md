@@ -1,7 +1,7 @@
 ---
 name: knowledge-base-rag
 description: >-
-  Knowledge Base RAG implements the complete Retrieval-Augmented Generation pipeline: document ingestion, intelligent chunking, embedding generation, vector store indexing, semantic retrieval, and grounded response generation.
+  Implements a full retrieval-augmented generation pipeline: ingestion, chunking, embeddings, vector indexing, retrieval and grounded answers. Use when an assistant must answer from your own documents.
 ---
 
 # Knowledge Base RAG

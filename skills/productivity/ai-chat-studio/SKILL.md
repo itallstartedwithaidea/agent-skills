@@ -1,7 +1,7 @@
 ---
 name: ai-chat-studio
 description: >-
-  AI Chat Studio provides a multi-LLM chat orchestration framework with 300+ assistant presets, intelligent model routing, and conversation management.
+  Provides a multi-model chat framework with assistant presets, model routing and conversation management. Use when building a chat app that talks to several LLM providers or needs switchable assistants.
 ---
 
 # AI Chat Studio

@@ -1,7 +1,7 @@
 ---
 name: executing-plans
 description: >-
-  Executing Plans takes a written plan and drives it through batch execution with human checkpoints, progress tracking, and rollback capability.
+  Carries out a written plan in batches with human checkpoints, progress tracking and rollback. Use when a plan already exists and it is time to implement it.
 ---
 
 # Executing Plans

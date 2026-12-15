@@ -1,7 +1,7 @@
 ---
 name: entity-memory-management
 description: >-
-  Entity Memory Management is the systematic extraction, persistence, and retrieval of named entities across agent sessions, enabling long-term contextual awareness that transforms transient conversations into persistent relationships.
+  Extracts, stores and retrieves named entities (clients, accounts, people, projects) across agent sessions. Use when an agent must remember who or what it worked on before, or when building long-term memory for an assistant.
 ---
 
 # Entity Memory Management

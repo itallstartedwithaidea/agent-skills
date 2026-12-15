@@ -1,7 +1,7 @@
 ---
 name: agent-security-scanning
 description: >-
-  Agent Security Scanning detects vulnerabilities in AI-generated code before it reaches production.
+  Scans AI-generated code for vulnerabilities before it reaches production. Use when reviewing code an agent wrote, or when adding a security gate to an agent workflow.
 ---
 
 # Agent Security Scanning

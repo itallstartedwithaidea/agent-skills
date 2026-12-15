@@ -1,7 +1,7 @@
 ---
 name: web-asset-generation
 description: >-
-  Web Asset Generation automates the creation of favicons, PWA icons, Open Graph images, social media meta tags, and Apple touch icons from a single source image or brand specification.
+  Creates favicons, PWA icons, Open Graph images, social meta tags and Apple touch icons from one source image or brand spec. Use when a site is missing icons or share images, or when launching a new site.
 ---
 
 # Web Asset Generation

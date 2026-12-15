@@ -1,7 +1,7 @@
 ---
 name: batch-processing
 description: >-
-  Batch Processing enables parallel AI task execution with progress tracking, error handling, rate limiting, and result aggregation.
+  Runs many AI tasks in parallel with progress tracking, error handling, rate limiting and result aggregation. Use when the same prompt or operation must run over hundreds of items.
 ---
 
 # Batch Processing

@@ -1,7 +1,7 @@
 ---
 name: scientific-writing
 description: >-
-  Scientific Writing guides the production of research papers, abstracts, grant proposals, and supplementary materials with proper citation management, LaTeX formatting, and journal-specific template compliance.
+  Helps write research papers, abstracts, grant proposals and supplementary materials with citations, LaTeX and journal templates. Use when drafting or revising scientific text.
 ---
 
 # Scientific Writing

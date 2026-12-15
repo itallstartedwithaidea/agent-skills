@@ -1,7 +1,7 @@
 ---
 name: view-transitions
 description: >-
-  View Transitions implements the React View Transition API for seamless animated transitions between UI states and routes.
+  Implements animated transitions between UI states and routes with React's View Transition API. Use when adding page or element transitions to a React app.
 ---
 
 # View Transitions

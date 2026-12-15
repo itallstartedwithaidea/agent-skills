@@ -1,7 +1,7 @@
 ---
 name: mcp-server-creation
 description: >-
-  MCP Server Creation is the skill of building Model Context Protocol servers that expose tools, resources, and capabilities to AI agents through a standardized interface.
+  Builds Model Context Protocol servers that expose tools and resources to AI agents. Use when creating a new MCP server, adding tools to one, or choosing its transport, auth and tool annotations.
 ---
 
 # MCP Server Creation

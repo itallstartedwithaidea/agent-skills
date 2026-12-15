@@ -1,7 +1,7 @@
 ---
 name: systematic-debugging
 description: >-
-  Systematic Debugging replaces trial-and-error fixes with a disciplined four-phase root cause analysis process.
+  Finds the root cause of a bug in four phases instead of guessing at fixes. Use when a test fails, behavior is unexpected, or a first fix did not work.
 ---
 
 # Systematic Debugging

@@ -1,7 +1,7 @@
 ---
 name: edge-deployment
 description: >-
-  Edge Deployment automates the deployment of frontend applications to Vercel and Cloudflare with auto-detection of 40+ frameworks, intelligent build configuration, and environment-specific settings.
+  Deploys frontend apps to Vercel and Cloudflare with framework detection, build configuration and per-environment settings. Use when shipping a site or fixing a failed frontend deploy.
 ---
 
 # Edge Deployment

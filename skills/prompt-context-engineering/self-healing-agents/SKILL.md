@@ -1,7 +1,7 @@
 ---
 name: self-healing-agents
 description: >-
-  Self-Healing Agents are autonomous systems that detect their own failure modes and self-correct without human intervention.
+  Lets agents detect their own failures and correct them without human help. Use when an autonomous agent must recover from tool errors, bad output or stalled runs.
 ---
 
 # Self-Healing Agents

@@ -1,7 +1,7 @@
 ---
 name: database-lookup
 description: >-
-  Database Lookup provides unified programmatic access to 78+ scientific and public databases spanning chemistry (PubChem, ChEMBL), biology (UniProt, COSMIC, Ensembl), clinical (ClinicalTrials.gov, FDA), economics (FRED, World Bank), and intellectual property (USPTO, EPO).
+  Queries 78+ scientific and public databases, including PubChem, ChEMBL, UniProt, Ensembl, ClinicalTrials.gov, FDA, FRED and the World Bank. Use when a question needs facts from one of these sources.
 ---
 
 # Database Lookup

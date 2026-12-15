@@ -1,7 +1,7 @@
 ---
 name: react-best-practices
 description: >-
-  React Best Practices codifies 40+ rules across 8 priority categories, from Critical (eliminating waterfalls, reducing bundle size) to Low-Medium (JavaScript micro-optimizations).
+  Applies 40+ React performance rules in 8 priority groups, from removing request waterfalls and cutting bundle size to JavaScript micro-optimizations. Use when writing, reviewing or speeding up React or Next.js code.
 ---
 
 # React Best Practices

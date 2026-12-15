@@ -1,7 +1,7 @@
 ---
 name: code-review
 description: >-
-  Code Review enforces a structured pre-merge quality gate with a checklist-driven evaluation, severity-classified findings, and mandatory resolution tracking.
+  Reviews a change before merge with a checklist, severity-ranked findings and tracked resolutions. Use when asked to review a diff, branch or pull request.
 ---
 
 # Code Review

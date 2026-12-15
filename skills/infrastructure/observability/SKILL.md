@@ -1,7 +1,7 @@
 ---
 name: observability
 description: >-
-  Observability implements structured logging, distributed tracing, and error monitoring for Cloudflare Workers and edge applications.
+  Adds structured logging, distributed tracing and error monitoring to Cloudflare Workers and edge apps. Use when a Worker fails without a clear cause, or when setting up logs, traces and alerts for a new service.
 ---
 
 # Observability

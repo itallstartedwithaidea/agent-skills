@@ -1,7 +1,7 @@
 ---
 name: writing-plans
 description: >-
-  Writing Plans decomposes any implementation task into a sequence of atomic steps, each completable in 2-5 minutes, with exact file paths, complete code blocks, and verification commands.
+  Breaks an implementation task into small steps with exact file paths, code and verification commands. Use when a task needs more than a few edits, before starting to code.
 ---
 
 # Writing Plans
