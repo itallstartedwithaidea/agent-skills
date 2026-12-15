@@ -5,8 +5,8 @@
     "email": "john@googleadsagent.ai"
   },
   "metadata": {
-    "description": "87 production-ready skills for AI-powered Google Ads management by googleadsagent.ai",
-    "version": "1.2.0"
+    "description": "87 skills for AI agents in 10 categories: Google Ads, agent engineering, prompt and context engineering, software development, security, infrastructure, web frontend, research, media and productivity",
+    "version": "1.3.0"
   },
   "plugins": [
     {
@@ -63,7 +63,7 @@
     },
     {
       "name": "prompt-engineering-skills",
-      "description": "10 Claude-specific skills: prompt architecture, context engineering, tool mastery, self-healing agents, verification loops, cognitive scaffolding",
+      "description": "10 prompt and context engineering skills: prompt architecture, context engineering, tool use, self-healing agents, verification loops, cognitive scaffolding",
       "source": "./",
       "strict": false,
       "skills": [
