@@ -15,7 +15,7 @@
 
 These skills encode what we learned running Google Ads for hundreds of accounts across every industry vertical — from $500/month local businesses to $500K/month ecommerce brands. Every pattern, threshold, and best practice comes from real campaign data and real optimization decisions, not generated from documentation.
 
-The skills power [Buddy Agent](https://googleadsagent.ai/tools/auditor/app), the AI advertising agent at [googleadsagent.ai](https://googleadsagent.ai), which manages live Google Ads accounts through the API with a 1,000-pattern knowledge base, multi-model routing (Claude, GPT, Gemini), and persistent entity memory.
+The skills power [Buddy Agent](https://ahmeego.com/tools/auditor/app), the AI advertising agent at [ahmeego.com](https://ahmeego.com), which manages live Google Ads accounts through the API with a 1,000-pattern knowledge base, multi-model routing (Claude, GPT, Gemini), and persistent entity memory.
 
 ---
 
@@ -166,6 +166,18 @@ Each `SKILL.md` is self-contained. Point your agent at it, and it has everything
 
 ---
 
+## Use Buddy without any setup
+
+**[Buddy by Ahmeego](https://ahmeego.com)** is our hosted Google Ads agent. Nothing to install and no API keys:
+
+- **Inside Claude, Cursor or Gemini CLI:** add the connector `https://mcp.ahmeego.com/mcp` and sign in with Google ([setup guide](https://ahmeego.com/docs/mcp/))
+- **On the web:** [ahmeego.com](https://ahmeego.com)
+- **On your phone:** [iPhone and Android](https://ahmeego.com/apps/)
+
+Buddy reads Google Ads, Analytics and Search Console, and shows you every change before it is made.
+
+---
+
 ## SKILL.md Format
 
 Follows the [Agent Skills specification](https://github.com/agentskills/agentskills). Every skill has YAML frontmatter and these required sections:
@@ -254,4 +266,4 @@ MIT License. See [LICENSE](LICENSE).
 
 ---
 
-Built by [John Williams](https://itallstartedwithaidea.com) — 15+ years in paid media, Lead at [Seer Interactive](https://www.seerinteractive.com) | Powered by [googleadsagent.ai](https://googleadsagent.ai)
+Built by [John Williams](https://itallstartedwithaidea.com) — 15+ years in paid media, previously at [Seer Interactive](https://www.seerinteractive.com) | Powered by [ahmeego.com](https://ahmeego.com)
