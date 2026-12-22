@@ -31,7 +31,7 @@ The 300+ assistant presets encode domain-specific system prompts, temperature se
 graph TD
     A[User Message] --> B[Task Classifier]
     B --> C{Task Type}
-    C -->|Complex Reasoning| D[Claude Opus 5.5 / GPT-6.2 Sol]
+    C -->|Complex Reasoning| D[Claude Opus 5.6 / GPT-6.2 Sol]
     C -->|Code Generation| E[Claude 4 / Codestral]
     C -->|Translation| F[GPT-6 Luna / Gemini Flash]
     C -->|Simple Format| G[Haiku / Flash]
@@ -59,7 +59,7 @@ interface ModelConfig {
 }
 
 const MODEL_REGISTRY: ModelConfig[] = [
-  { provider: "anthropic", model: "claude-sonnet-5-5", maxTokens: 16000,
+  { provider: "anthropic", model: "claude-sonnet-5-6", maxTokens: 16000,
     costPer1kInput: 0.002, costPer1kOutput: 0.01, capabilities: ["reasoning", "code", "analysis"] },
   { provider: "openai", model: "gpt-6-luna", maxTokens: 8192,
     costPer1kInput: 0.0001, costPer1kOutput: 0.0005, capabilities: ["general", "translation", "format"] },

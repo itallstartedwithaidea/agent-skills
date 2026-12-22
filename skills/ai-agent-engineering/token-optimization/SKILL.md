@@ -78,8 +78,8 @@ class ComplexityClassifier:
     def select_model(self, complexity: str) -> dict:
         models = {
             "simple": {"name": "claude-haiku-5-5", "cost_per_1k": 0.0001, "max_tokens": 4096},
-            "medium": {"name": "claude-sonnet-5-5", "cost_per_1k": 0.002, "max_tokens": 8192},
-            "complex": {"name": "claude-opus-5-5", "cost_per_1k": 0.004, "max_tokens": 16000},
+            "medium": {"name": "claude-sonnet-5-6", "cost_per_1k": 0.002, "max_tokens": 8192},
+            "complex": {"name": "claude-opus-5-6", "cost_per_1k": 0.004, "max_tokens": 16000},
         }
         return models[complexity]
 ```

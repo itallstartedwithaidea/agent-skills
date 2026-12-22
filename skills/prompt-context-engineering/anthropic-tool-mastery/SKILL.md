@@ -123,7 +123,7 @@ async function executeToolCalls(calls: ToolCall[], registry: ToolRegistry): Prom
 async def stream_tool_execution(client, messages, tools):
     """Execute tools with streaming for real-time progress."""
     async with client.messages.stream(
-        model="claude-sonnet-5-5",
+        model="claude-sonnet-5-6",
         max_tokens=16000,
         tools=tools,
         messages=messages,

@@ -79,8 +79,8 @@ const PROVIDERS: ModelProvider[] = [
     id: "anthropic",
     name: "Anthropic",
     models: [
-      { id: "claude-opus-5-5", strengths: ["reasoning", "code", "analysis"], costPer1kInput: 0.004, costPer1kOutput: 0.02, maxContextTokens: 1000000, avgLatencyMs: 3000 },
-      { id: "claude-sonnet-5-5", strengths: ["reasoning", "code", "balanced"], costPer1kInput: 0.002, costPer1kOutput: 0.01, maxContextTokens: 1000000, avgLatencyMs: 1500 },
+      { id: "claude-opus-5-6", strengths: ["reasoning", "code", "analysis"], costPer1kInput: 0.004, costPer1kOutput: 0.02, maxContextTokens: 1000000, avgLatencyMs: 3000 },
+      { id: "claude-sonnet-5-6", strengths: ["reasoning", "code", "balanced"], costPer1kInput: 0.002, costPer1kOutput: 0.01, maxContextTokens: 1000000, avgLatencyMs: 1500 },
       { id: "claude-haiku-5-5", strengths: ["speed", "extraction", "formatting"], costPer1kInput: 0.0001, costPer1kOutput: 0.0005, maxContextTokens: 1000000, avgLatencyMs: 500 },
     ],
     circuitBreaker: { failures: 0, lastFailure: 0, state: "closed" },
@@ -110,12 +110,12 @@ const PROVIDERS: ModelProvider[] = [
 ```python
 class MultiModelRouter:
     TASK_MODEL_MAP = {
-        "code_reasoning": ["claude-sonnet-5-5", "claude-opus-5-5", "gpt-6.2-sol"],
+        "code_reasoning": ["claude-sonnet-5-6", "claude-opus-5-6", "gpt-6.2-sol"],
         "structured_extraction": ["claude-haiku-5-5", "gpt-6-luna", "gpt-6.2-sol"],
-        "long_context": ["gemini-4-carbon", "claude-sonnet-5-5", "gpt-6.2-sol"],
+        "long_context": ["gemini-4-carbon", "claude-sonnet-5-6", "gpt-6.2-sol"],
         "simple_formatting": ["claude-haiku-5-5", "gpt-6-luna", "gemini-4-carbon"],
-        "creative_writing": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"],
-        "analysis": ["claude-sonnet-5-5", "gpt-6.2-sol", "gemini-4-carbon"],
+        "creative_writing": ["claude-opus-5-6", "claude-sonnet-5-6", "gpt-6.2-sol"],
+        "analysis": ["claude-sonnet-5-6", "gpt-6.2-sol", "gemini-4-carbon"],
     }
 
     def __init__(self, providers: dict, circuit_breakers: dict):
@@ -123,7 +123,7 @@ class MultiModelRouter:
         self.breakers = circuit_breakers
 
     def route(self, task_type: str, constraints: dict = None) -> str:
-        candidates = self.TASK_MODEL_MAP.get(task_type, ["claude-sonnet-5-5"])
+        candidates = self.TASK_MODEL_MAP.get(task_type, ["claude-sonnet-5-6"])
         constraints = constraints or {}
 
         for model_id in candidates:

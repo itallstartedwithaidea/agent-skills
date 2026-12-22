@@ -4,6 +4,12 @@ All notable changes to Agent Skills will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- Skill examples use Claude Opus 5.6 and Sonnet 5.6. Prices per token are the same as 5.5.
+
 ## [1.2.0] - 2026-12-11
 
 ### Added
